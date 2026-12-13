@@ -760,3 +760,52 @@ h2 { margin-top:30px; font-size:1.35rem }
   .hero { gap:20px }
   .course-option-actions .btn { white-space:normal }
 }
+
+/* In-lesson decisions and calculations */
+.experiment {
+  margin: 24px 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(15px, 3vw, 23px);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.experiment [hidden] { display: none !important; }
+.experiment .case-top, .experiment .case-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.experiment .case-top { justify-content: space-between; min-height: 34px; }
+.experiment .case-top span { color: var(--accent); font: 500 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .075em; }
+.experiment #case-question { margin: 8px 0 16px; font-weight: 500; }
+.experiment input, .experiment button {
+  font: 500 16px/1.4 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 0;
+}
+.experiment button { cursor: pointer; }
+.experiment .case-controls > * { flex: 1 1 150px; }
+.experiment [data-retry] { padding: 4px 6px; font-size: 14px; min-height: 34px; color: var(--muted); border: 0; background: transparent; }
+.experiment button:hover, .experiment button[aria-pressed="true"], .experiment [data-check] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.experiment :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.experiment .case-outcome:not(:empty) { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px; }
+.experiment .case-right { color: var(--accent); }
+.experiment .case-outcome .case-loss, .experiment details .case-loss { color: var(--loss); }
+.experiment [aria-pressed="true"]:not([data-correct]) { color: var(--ink); border-color: var(--muted); background: var(--surface); }
+.experiment .case-outcome p { margin: 4px 0 0; }

@@ -22,7 +22,7 @@ The **type** of order decides how and when it fills.
 
 "Buy (or sell) **right now** at the best price available."
 
-- Fills straight away.
+- Seeks immediate execution at the best available price. The final price can vary.
 - You pay the spread, and a big order may get a worse price (slippage).
 
 <!-- step -->
@@ -43,7 +43,7 @@ The best ask is $50.10. You place a market buy. About what do you pay?
 
 "Buy (or sell) **only at this price or better**."
 
-- A buy limit sits **below** the price. A sell limit sits **above**.
+- A buy limit sets the most you will pay. A sell limit sets the least you will accept.
 - You control the price.
 - It may **never fill**.
 

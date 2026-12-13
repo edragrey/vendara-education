@@ -22,7 +22,7 @@ El **tipo** de orden decide cómo y cuándo se ejecuta.
 
 «Compra (o vende) **ahora mismo** al mejor precio disponible.»
 
-- Se ejecuta enseguida.
+- Busca ejecutarse de inmediato al mejor precio disponible.
 - Pagas el diferencial, y una orden grande puede conseguir un peor precio (deslizamiento).
 
 <!-- step -->
@@ -43,7 +43,7 @@ El mejor ask es 50,10 $. Pones una compra de mercado. ¿Cuánto pagas aproximada
 
 «Compra (o vende) **solo a este precio o mejor**.»
 
-- Una compra limitada queda **por debajo** del precio. Una venta limitada, **por encima**.
+- La compra fija el máximo que pagas. La venta fija el mínimo que aceptas.
 - Controlas el precio.
 - Puede que **nunca se ejecute**.
 

@@ -12,6 +12,7 @@ import { concepts } from "./lib/concepts.js";
 import { CONCEPT_COPY } from "./src/concept-copy.js";
 import { LEARN } from "./src/learn-copy.js";
 import { renderVisuals } from "./lib/visuals.js";
+import { addExperiment } from "./lib/lesson-experiments.js";
 import { renderPractice } from "./lib/practice.js";
 const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
@@ -117,6 +118,8 @@ const navNames = {
 };
 const DESK_PAGES = [["/desk/", "Overview"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
 const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about], ...(OWNER_GATE ? [["/desk/", "Desk"]] : [])];
+const sidebarGroups = [["/learn/"], ["/explain/", "/glossary/", "/about/"]];
+const sidebarPaths = new Set(sidebarGroups.flat());
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
@@ -124,7 +127,7 @@ const OTHER = { en: "es", es: "en" };
 function page(urlPath, title, content, { description = siteDesc(), wide = false } = {}) {
   const section = urlPath === "/account/" ? "Settings" : navNames[urlPath];
   const fullTitle = title ? `${title} · ${cfg.name}` : `${cfg.name}: ${tagline()}`;
-  const links = nav().filter(([href]) => !["/learn/", "/explain/", "/glossary/", "/about/"].includes(href)).map(([href, label]) => {
+  const links = nav().filter(([href]) => !sidebarPaths.has(href)).map(([href, label]) => {
     const cur = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
     if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${navGlyph("Desk")}${label}${icon("chevron")}</a>`;
     return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${navGlyph(navNames[href])}${label}</a>`;
@@ -178,8 +181,8 @@ ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/ex
 <div class="vt-body">
 <aside class="vt-rail">
   <nav aria-label="${L.code === 'es' ? 'Secciones' : 'Sections'}">
-    <small>${sections[0]}</small>${rail(["/", "/course/", "/learn/"])}
-    <small>${sections[1]}</small>${rail(["/briefings/", "/explain/", "/articles/", "/glossary/", "/about/"])}
+    <small>${sections[0]}</small>${rail(sidebarGroups[0])}
+    <small>${sections[1]}</small>${rail(sidebarGroups[1])}
   </nav>
 </aside>
 <main id="main" class="wrap${wide ? " wide" : ""}">
@@ -273,6 +276,10 @@ function buildSite(lang) {
   // Lessons: content/course/<module>--<NN>-<slug>.md (module also in frontmatter)
   const lessons = dirFiles("course").map(({ file: f, fallback }) => {
     const d = read(f);
+    if (!d.meta.kind && !d.body.includes("data-lab=")) {
+      d.body = addExperiment(d.body, slugOf(f), L.code);
+      d.html = marked.parse(d.body);
+    }
     const originalModule = d.meta.module || path.basename(f).split("--")[0];
     const module = d.meta.placement || originalModule;
     return { ...d, fallback, module, order: Number(d.meta.placement_order || d.meta.order || 99), slug: slugOf(f), url: `/course/${originalModule}/${slugOf(f)}/` };
