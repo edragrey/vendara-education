@@ -7,7 +7,9 @@ date: 2026-11-26
 needs: what-a-price-is
 ---
 
-Casi todo en el trading se mide en porcentaje: cuánto se movió un precio, cuánto arriesgaste, cuánto ganaste. Si los porcentajes te dan inseguridad, esta lección lo arregla. Sin fórmulas que memorizar, solo una idea.
+Dos precios suben 5 dólares. Uno empieza en 10 y el otro en 100. ¿Cuál ha crecido más en relación con su precio inicial?
+
+<div data-lab="percent"></div>
 
 ## Primero, dos palabras
 

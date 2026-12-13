@@ -1,85 +1,30 @@
 ---
-title: What this course will teach you
+title: What makes a trade profitable?
 module: start-here
 order: 10
-summary: A map of the course: how markets work, how to protect your money, and how to build a process.
+summary: Start with one practice trade, then choose where to continue.
 date: 2026-11-24
 ---
 
-Trading can look like a prediction game. You guess whether a price will rise or fall, then wait to see whether you were right.
+A friend says, “I knew it would go up.” The price did go up. What would you still need to know to tell whether the trade made money?
 
-That is part of it, but it is not the whole skill. A trader also has to decide how much to risk, when an idea is wrong, how to place an order, and what to do when the market behaves differently from the plan.
+<div data-lab="start"></div>
 
-This course teaches those pieces in order.
+In a practice trade you can learn to choose an entry, define when you would leave and work out the result. There is no need to open an account or put money at risk. The full course map below is also available if you want to study one subject at a time.
 
-## The path
+## Pick your next step
 
-The course has three stages. Do them in order: each one uses the words and habits of the one before.
-
-### Stage 1: Foundations
-
-- **Start here** (you are here): what trading is, whether trading or investing fits you, and how to learn without rushing.
-- **How markets work:** what a market is, where trades happen, how prices form, what orders do, how to read a candle, and how stocks, commodities and crypto differ. It ends with your first paper trade.
-- **Survive first:** how to limit a loss. Position size, stop losses, risk and reward, probabilities, losing streaks, fees, leverage and basic account safety. Everything here is required, including leverage, because exchanges offer it from day one.
-
-### Stage 2: Skills
-
-- **Read the market:** how to describe what a chart is doing, what moves a price, and how to treat news and narratives without mistaking attention for certainty.
-- **Build a system:** written rules for entries, exits, a pre-trade checklist, a journal, testing and a weekly review.
-
-### Stage 3: Mind and world
-
-- **The trader's mind:** how thinking in probabilities, fear, overconfidence, FOMO and revenge trading affect your decisions, and the habits that protect you.
-- **Going further:** case studies, taxes and what to practise next.
-
-Your first paper trade, at the end of How markets work, follows you through the course: you size it, set its stop, and write its plan and journal entry.
+If you are new, start with the full beginner path. If you are following a topic, use the next lesson in that course. Both routes use the same lessons, so you keep your progress when you switch.
 
 ```viz
-{
- "type": "flow",
- "title": "The path through the course",
- "arrows": true,
- "items": [
-  {
-   "title": "Start here",
-   "tone": "ink",
-   "label": "1"
-  },
-  {
-   "title": "How markets work",
-   "tone": "ink",
-   "text": "Ends with your first paper trade.",
-   "label": "2"
-  },
-  {
-   "title": "Survive first",
-   "tone": "loss",
-   "text": "How to limit a loss.",
-   "label": "3"
-  },
-  {
-   "title": "Read the market",
-   "tone": "blue",
-   "label": "4"
-  },
-  {
-   "title": "Build a system",
-   "tone": "blue",
-   "label": "5"
-  },
-  {
-   "title": "The trader's mind",
-   "tone": "blue",
-   "label": "6"
-  },
-  {
-   "title": "Going further",
-   "tone": "gain",
-   "label": "7"
-  }
- ]
-}
+{"type":"flow","title":"Your first practice trade","arrows":true,"items":[{"title":"Before","text":"Write down the price, the costs and a reason to leave.","tone":"ink"},{"title":"During","text":"Record what you actually did in the simulation.","tone":"ink"},{"title":"After","text":"Subtract costs. Did you follow your rule?","tone":"ink"}]}
 ```
+
+### The full path in three stages
+
+1. **Foundations.** Learn how orders work, practise the maths and decide how much a simulated trade could lose.
+2. **Skills.** See how prices form, compare the major markets, read charts and write a trading plan.
+3. **Mind and world.** Study your decisions, work through real cases and finish with a plan you can test on paper.
 
 ## What this course does not promise
 

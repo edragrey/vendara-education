@@ -7,6 +7,10 @@ date: 2026-12-11
 needs: volume-and-liquidity
 ---
 
+You spend $100 on a token. The chart has barely moved. Selling immediately would bring back $93.50 before network costs. Where did the difference come from?
+
+<div data-lab="exit"></div>
+
 ## Start with the exit quote
 
 The last price on a chart came from a trade that already happened. To estimate what you could sell for, get a quote for the amount you would hold. A small order and a large order can get very different average prices. A token's market capitalization gives no direct estimate of how much you can sell into its pool.

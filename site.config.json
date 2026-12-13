@@ -94,7 +94,7 @@
     {
       "slug": "defi-in-practice",
       "title": "DeFi in Practice",
-      "summary": "Work through wallets, swaps, liquidity pools and lending. Calculate what you would earn, how you could lose money and what it would take to get out.",
+      "summary": "Start with a simulated token swap. Explore pools, borrowing and rewards, then test how much you could lose if a stablecoin falls.",
       "exercise": "DeFi stress test",
       "image": "defi",
       "relatedLessons": [
@@ -156,7 +156,7 @@
       },
       "defi-in-practice": {
         "title": "DeFi en la práctica",
-        "summary": "Aprende a usar carteras y a entender los intercambios, los pools y los préstamos. Calcula cuánto podrías ganar, cómo podrías perder y qué necesitas para salir.",
+        "summary": "Empieza con un intercambio simulado. Explora los pools, los préstamos y las recompensas. Después comprueba cuánto podrías perder si cae una moneda estable.",
         "exercise": "Simulación de riesgo DeFi"
       }
     },

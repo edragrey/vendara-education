@@ -1,11 +1,17 @@
 ---
-title: Sigue las dependencias de una posición DeFi
+title: La aplicación muestra 1.000 dólares. ¿Puedes retirarlos?
 module: defi-in-practice
 order: 70
-summary: Identifica qué puede fallar en un token, un puente, un oráculo, un mercado de préstamos y una bóveda.
+summary: Sigue el recorrido desde el saldo que ves en pantalla hasta el precio que alguien pagaría.
 date: 2026-12-11
 needs: where-defi-yield-comes-from, lending-rates-and-liquidation
 ---
+
+Una **bóveda** es un programa que gestiona depósitos según una estrategia. Puedes recibir un justificante de tu participación. Para recuperar el dinero, primero debes canjearlo por los tokens depositados. Después necesitas una forma de venderlos.
+
+Un **puente** permite mover valor entre redes. Un **oráculo** proporciona datos, como un precio, a un contrato. Imagina que el puente está en pausa, el oráculo indica un dólar y un comprador local ofrece 0,92 dólares. ¿Qué parte del recorrido sigue disponible?
+
+<div data-lab="route"></div>
 
 ## Cada capa añade una dependencia
 
@@ -37,7 +43,7 @@ El saldo es de 1.000 unidades. La salida local valdría unos 920 dólares antes 
 
 </details>
 
-## Comprueba lo aprendido
+## Compruébalo tú
 
 <details>
 <summary>¿El nuevo precio del gráfico te dice si podrás retirar los fondos de una bóveda?</summary>

@@ -7,7 +7,9 @@ date: 2026-11-26
 needs: what-a-price-is
 ---
 
-Almost everything in trading is measured in percent: how much a price moved, how much you risked, how much you made. If percentages feel shaky, this lesson fixes that. No formulas to memorise, only one idea.
+Two prices both rise by $5. One starts at $10 and the other at $100. Which has grown more relative to where it started?
+
+<div data-lab="percent"></div>
 
 ## Two words first
 

@@ -1,8 +1,8 @@
 ---
-title: Stress-test a DeFi decision
+title: Can either position pass your $25 loss limit?
 module: defi-in-practice
 order: 80
-summary: Compare stablecoin lending and liquidity provision before revealing a depeg scenario and reviewing your decision.
+summary: Make a decision, change the price of one stablecoin and check the result against your rule.
 date: 2026-12-11
 needs: stablecoin-pegs-and-redemption, liquidity-pools-and-impermanent-loss, oracles-bridges-and-vaults
 ---
@@ -19,8 +19,10 @@ Everything in this exercise is fictional. USD-A and USD-B both trade at $1 today
 
 At $1 for both coins, the lending position would end near **$2,003.86** after costs. The LP position would end at **$2,002** after fees and costs. Write down what could make the trade rules fail and one piece of evidence about redemption you would need before proceeding.
 
+<div data-lab="stress"></div>
+
 <details>
-<summary>Reveal the 30-day stress scenario</summary>
+<summary>Check the assumptions behind the 30-day scenario</summary>
 
 USD-B ends at $0.90. The withdrawal paths are open in this fictional scenario. You can sell at that price. Keep the same interest, fee and cost assumptions. The pool has rebalanced to the new price. Estimate what each position would return and whether the $25 rule holds.
 
@@ -29,7 +31,7 @@ USD-B ends at $0.90. The withdrawal paths are open in this fictional scenario. Y
 <details>
 <summary>See the worked comparison</summary>
 
-The lender receives 2,009.86 USD-B, worth about $1,808.87 before costs and **$1,802.87** after costs. Loss versus the baseline is about $197.13.
+The lender receives about 2,009.863 USD-B, worth about $1,808.88 before costs and **$1,802.88** after costs. Loss versus the baseline is about $197.12.
 
 The pool reserve product starts at 1,000,000. At the new price, the USD-A reserve equals 0.90 times the USD-B reserve. This implies about 948.68 USD-A and 1,054.09 USD-B, worth **$1,897.37** before fees. Adding $10 and subtracting $8 gives about **$1,899.37**. Loss versus the baseline is about $100.63.
 

@@ -2,24 +2,22 @@
 title: "Why the market tests your mind"
 module: the-traders-mind
 order: 10
-summary: The market gives you no rules. That freedom is the hard part, and it's why trading is as much about you as about charts.
+summary: Separate a price move from the urge to win back a loss.
 date: 2026-11-22
 section: Understand yourself
 ---
 
-Most beginners think trading is a knowledge problem: learn enough patterns and the money follows. Plenty of people know a lot and still trade badly. The missing piece is usually **how they respond to what happens**.
+You close a practice trade at a loss. A minute later, the price bounces. You feel an urge to get back in. What changed in the market, and what changed in how you feel?
 
-## Almost no rules
+<div data-lab="mind"></div>
 
-In most jobs, someone else sets the structure. Your hours, your tasks, your boundaries. A market doesn't. Nothing stops you buying more, holding a loser, or jumping in late. The only limits are the ones **you** build.
+## What you can control
 
-That freedom is exciting, and it's also the risk. If you don't supply the structure, your mood does.
-
-## The market doesn't hurt you, your reaction does
+A loss can hurt even when you followed your plan. A pause gives you time to separate the facts from the decision you feel pushed to make. Write one sentence describing what happened and a second describing what you want to do. Then check your rule.
 
 > **Hypothetical example.** Price drops 3% right after you buy. The market did nothing personal. It moved. The pain comes from what you tell yourself next: "I'm wrong", "I'll lose it all", "I must fix this now". Those thoughts push you to close early, add more, or move your stop.
 
-The move is just information. The reaction is the part you control.
+Which of those thoughts could you check against your written plan?
 
 ```viz
 {

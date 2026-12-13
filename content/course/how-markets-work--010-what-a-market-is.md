@@ -6,7 +6,9 @@ summary: A market is just a place where buyers and sellers meet. Here are the ma
 date: 2026-11-21
 ---
 
-Before charts and orders, one simple question: what is a market, and what are people actually trading?
+You would pay $9 for a used book. The seller wants $10. You have found each other, but has anyone traded yet?
+
+<div data-lab="match"></div>
 
 ## A market is a meeting place
 

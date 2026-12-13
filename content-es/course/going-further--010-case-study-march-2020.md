@@ -7,7 +7,9 @@ date: 2026-11-22
 needs: volume-and-liquidity
 ---
 
-Este es el primero de cuatro casos prácticos breves. Cada uno toma un hecho real, se ciñe a lo documentado y pregunta qué puede aprender un principiante. Miran al pasado; no predicen nada.
+Imagina que necesitas dinero mañana. Tienes dos activos. Para uno ya hay compradores. El otro podría tardar un mes en venderse. ¿Cuál venderías primero? Tenlo en cuenta al leer lo que pasó en marzo de 2020.
+
+<div data-lab="cash"></div>
 
 ## Qué ocurrió
 

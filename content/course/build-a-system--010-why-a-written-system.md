@@ -1,13 +1,15 @@
 ---
-title: Why a written system beats gut feel
+title: Could someone else follow your trading plan?
 module: build-a-system
 order: 10
-summary: What a trading system actually is, why writing it down matters more than how clever it is, and why it's the only way to learn from your own trades.
+summary: Turn a vague intention into a rule you can check after a practice trade.
 date: 2026-11-21
 needs: win-rate-and-expectancy
 ---
 
-Welcome to the third module. You can now protect your money (Survive first) and read what a market is doing (Read the market). This module puts the two together into a **system**: a set of rules you write down before you trade.
+You leave a note that says “Buy if the price looks strong.” Two people read it and make opposite decisions. What could you change so they could both test the same idea?
+
+<div data-lab="plan"></div>
 
 ## One word first
 

@@ -7,6 +7,10 @@ date: 2026-12-11
 needs: narratives-and-hype-cycles, volume-and-liquidity
 ---
 
+Abres las redes y ves 50 mensajes que aseguran que una aplicación nueva usará un token concreto. El precio se ha duplicado. Antes de mirar otro gráfico, abre los enlaces de esas publicaciones. ¿De dónde salió la noticia?
+
+<div data-lab="sources"></div>
+
 ## Empieza por la historia
 
 Una narrativa es una explicación compartida de por qué varios activos merecen atención a la vez. Una memecoin puede moverse sobre todo por un chiste, una identidad o una comunidad. Un token asociado a un producto que funciona también puede moverse por una narrativa. El uso del producto y la demanda de su token son dos cosas que conviene investigar por separado.

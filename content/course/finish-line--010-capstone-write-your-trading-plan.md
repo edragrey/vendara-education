@@ -7,6 +7,10 @@ date: 2026-11-27
 needs: a-plan-for-taking-profits, diversification-and-correlation
 ---
 
+Before writing a plan, try to find one contradiction in a sample plan. What would happen if two of your own rules disagreed?
+
+<div data-lab="cap"></div>
+
 You've learned the pieces. Now put them into **one page you could actually follow**. This is your capstone. Nobody grades it. Its job is to make you decide things calmly now, so you don't have to decide them in a panic later.
 
 Write your answers in a note on your phone or on paper. Use made-up numbers while you practise. Keep the plan short: if it needs three pages, it's too complicated.

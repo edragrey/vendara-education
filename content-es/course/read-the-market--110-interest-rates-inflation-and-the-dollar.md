@@ -9,7 +9,9 @@ date: 2026-11-21
 needs: what-a-market-is
 ---
 
-A veces todo se mueve junto: acciones, cripto, bonos. A menudo la causa no es una empresa ni una moneda, sino la economía. Tres ideas explican mucho.
+El año pasado tu cesta de la compra pasó de 100 a 110 dólares. Este año oyes que la inflación se ha moderado hasta el 2 %. ¿Cuesta menos la misma cesta? Supón que su precio sube al ritmo indicado.
+
+<div data-lab="inflation"></div>
 
 ## Inflación
 

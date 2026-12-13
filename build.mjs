@@ -155,6 +155,7 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/vendara-header.css">
+${content.includes("data-lab=") ? '<link rel="stylesheet" href="/course-labs.css">' : ""}
 ${content.includes('class="viz ') ? '<link rel="stylesheet" href="/visuals.css">' : ""}
 ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/explainer.css">' : ''}
 <link rel="icon" href="/vendara-icon.png" type="image/png">
@@ -203,6 +204,7 @@ ${section && urlPath !== "/" ? content.replace("<h1>", `<h1>${navGlyph(section)}
 <script type="module" src="/migrate-progress.js"></script>
 <script src="/site.js" defer></script>
 ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
+${content.includes("data-lab=") ? '<script type="module" src="/course-labs.js"></script>' : ""}
 ${content.includes("data-practice=") ? '<script type="module" src="/practice.js"></script>' : ""}
 ${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
@@ -213,7 +215,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|vendara-header|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|course-labs\.css|vendara-header|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -646,9 +648,9 @@ ${progress(lessonCount(course.slug))}
   ${relatedThemes.length > 1 || (theme && relatedThemes.length) ? `<p class="needs"><strong>${L.relatedCourses}</strong> ${relatedThemes.map((course) => `<a href="${course.url}">${esc(course.title)}</a>`).join(" · ")}</p>` : ""}
   ${l.meta.video ? `<a class="steps-banner" href="${esc(l.meta.video)}" rel="noopener">${icon("arrow")}<span><strong>${L.watch}</strong></span>${icon("arrow", "icon sm")}</a>` : ""}
   ${walkFor(l) ? `<a class="steps-banner" href="${stepsUrl(l)}">${icon("list")}<span><strong>${L.guidedBanner}</strong><span>${L.guidedScreens(walkFor(l).parts.length, !!steps[l.slug])}</span></span>${icon("arrow", "icon sm")}</a>` : ""}
-  ${isCore(l) ? `<div class="completion-row"><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button><span class="completion-note" data-progress-where>${L.savedDevice}</span></div>` : ""}
-  ${ci >= 0 ? warmupFor(l, ci) : ""}
   ${body}
+  ${ci >= 0 ? warmupFor(l, ci) : ""}
+  ${isCore(l) ? `<div class="completion-row"><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button><span class="completion-note" data-progress-where>${L.savedDevice}</span></div>` : ""}
   <nav class="pager" data-course-context-pager>${next
       ? `<a class="pager-card" href="${next.url}"><span class="eyebrow">${L.nextLesson}</span><span class="pager-title">${esc(next.meta.title)}</span>${icon("arrow")}</a>`
       : (nf
@@ -977,7 +979,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "course-suggestions.js", "practice.js", "practice-model.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["course-labs.css", "course-labs.js", "course-lab-model.js", "style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "course-suggestions.js", "practice.js", "practice-model.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 fs.cpSync(path.join(root, "src", "course-covers"), path.join(out, "course-covers"), { recursive: true });

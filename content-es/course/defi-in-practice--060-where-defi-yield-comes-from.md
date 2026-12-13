@@ -1,11 +1,17 @@
 ---
-title: De dónde sale la rentabilidad en DeFi
+title: ¿Cuánto te queda de la rentabilidad anunciada?
 module: defi-in-practice
 order: 60
-summary: Separa los intereses, las comisiones y los incentivos para estimar cuánto queda después de los costes.
+summary: Convierte una tasa anual en ingresos de 30 días y resta los costes de entrada y salida.
 date: 2026-12-11
 needs: lending-rates-and-liquidation, liquidity-pools-and-impermanent-loss
 ---
+
+La pantalla ofrece un 4 % al año más tokens de recompensa. ¿Cubriría 8,50 dólares de gastos en un mes? Empieza por calcular cuánto podrías retirar. Después investiga quién lo paga.
+
+En esta simulación los 2.000 dólares iniciales conservan su valor. El interés simple de 30 días es 2.000 × 0,04 × 30 ÷ 365, unos 6,58 dólares. La recompensa se paga en otro token. Cambia el importe que conseguirías al venderlo.
+
+<div data-lab="yield"></div>
 
 ## Pregunta quién paga
 
@@ -35,7 +41,7 @@ El interés cubre unos 3,29 dólares. Al sumar 4 dólares de recompensas y resta
 
 </details>
 
-## Comprueba lo aprendido
+## Compruébalo tú
 
 <details>
 <summary>¿Qué información deja fuera una APY anunciada?</summary>

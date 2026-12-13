@@ -8,7 +8,9 @@ section: Stocks
 needs: crypto-stocks-and-commodities
 ---
 
-Cuando las noticias dicen que «el mercado ha subido un 1 %», casi siempre hablan de un **índice bursátil**. Conviene saber qué es ese número en realidad.
+Un titular dice que la bolsa subió. Dos de las tres empresas que sigues bajaron. ¿Puede ser cierto el titular? Prueba a combinar las tres empresas en una sola cifra.
+
+<div data-lab="index"></div>
 
 ## Dos palabras primero
 

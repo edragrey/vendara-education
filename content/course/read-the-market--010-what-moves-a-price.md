@@ -8,11 +8,13 @@ section: The chart
 needs: what-a-price-is
 ---
 
-In How markets work you saw the mechanics: a price moves when one side uses up the orders waiting on the other side. This lesson asks the next question: **why** does one side suddenly become more eager?
+Imagine one buyer wants four shares. Two sellers offer one each at $10. Another offers two at $11. The buyer wants all four immediately and accepts those prices.
 
-## The short answer
+<div data-lab="book"></div>
 
-More people wanting to buy than sell, at the current price, pushes it up. More wanting to sell than buy pushes it down. Everything else on this page is just a reason that changes that balance.
+## Why the last price moved
+
+One buyer was enough to move the last trade from $10 to $11. What mattered was how many shares were available at each price and which prices the buyer accepted. Every completed trade has a buyer and a seller. Counting people alone misses the size of their orders.
 
 ## The main forces
 

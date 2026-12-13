@@ -7,7 +7,9 @@ date: 2026-11-27
 needs: crypto-stocks-and-commodities, going-long-and-short
 ---
 
-So far you've met buying the real thing (spot). Many markets also trade **derivatives**: contracts whose value comes from the price of something else.
+Imagine agreeing today to buy a barrel of oil next month for $80. Now imagine paying a small fee for the choice to buy it at that price. If oil falls to $70, the difference between a promise and a choice matters.
+
+<div data-lab="contract"></div>
 
 ## Two words first
 
@@ -34,7 +36,7 @@ An **option** gives you the **right, but not the obligation**, to buy or sell at
 - A **put** is the right to sell.
 - You pay a fee called the **premium** to get that right.
 
-> **Hypothetical example.** You pay $2 for a call giving you the right to buy a stock at $50 until next month. If the stock goes to $60, your right is worth about $10, a big gain on $2. If it stays at $50, your right expires worthless and you lose the $2. The most you can lose when you **buy** an option is the premium.
+> **Hypothetical example.** A call costs $2 per share and lets you buy at $50. At expiry, if the stock is $60, the right is worth $10 per share. Subtract the $2 premium for a net gain of $8. At $50 or less the call expires worthless and the buyer loses the $2 premium. We ignore fees.
 
 Selling options is a different story: the seller takes the premium but can face very large losses.
 

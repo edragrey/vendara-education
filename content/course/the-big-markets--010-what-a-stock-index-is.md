@@ -8,7 +8,9 @@ section: Stocks
 needs: crypto-stocks-and-commodities
 ---
 
-When the news says "the market rose 1%", it usually means a **stock index**. It helps to know what that number really is.
+A headline says stocks rose. Two of the three companies you follow fell. Could the headline still be right? Try combining three companies into one number.
+
+<div data-lab="index"></div>
 
 ## Two words first
 

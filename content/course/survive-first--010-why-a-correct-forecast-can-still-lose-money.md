@@ -7,7 +7,9 @@ date: 2026-11-19
 needs: what-a-price-is
 ---
 
-Most beginners think the hard part of trading is guessing where a price will go. This lesson shows why that is only half the story, and why this module starts with surviving.
+Imagine buying one share for $100. It falls to $65 and you sell. Two months later the share reaches $150. Your forecast came true. What happened to your money?
+
+<div data-lab="recovery"></div>
 
 ## A simple example
 
