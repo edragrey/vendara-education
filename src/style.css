@@ -8,7 +8,7 @@
   --max:47rem; --max-wide:var(--vt-width); --sans:var(--vt-font); --serif:var(--sans); --mono:var(--vt-mono);
   color-scheme:light;
 }
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"],[data-theme="black"]) {
   --accent-2:#a1f0d6; --gold:#e0b062; --gold-soft:#2a2418; --loss:#ff9c8a; --loss-soft:#352120; --gain:#60d6ac;
   color-scheme:dark;
 }
@@ -572,8 +572,8 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 }
 
 /* Vendara mark is dark teal: give it a light tile on the dark theme */
-:root[data-theme="dark"] .logo-l { display: none; }
-:root[data-theme="dark"] .logo-d { display: block; }
+:root:is([data-theme="dark"],[data-theme="black"]) .logo-l { display: none; }
+:root:is([data-theme="dark"],[data-theme="black"]) .logo-d { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo-l { display: none; } :root:not([data-theme]) .logo-d { display: block; } }
 
 /* Daily session + progress map (/learn/). Calm: no streaks or points. Green = learned, red = a missed answer, neutral otherwise. */
@@ -809,3 +809,39 @@ h2 { margin-top:30px; font-size:1.35rem }
 .experiment .case-outcome .case-loss, .experiment details .case-loss { color: var(--loss); }
 .experiment [aria-pressed="true"]:not([data-correct]) { color: var(--ink); border-color: var(--muted); background: var(--surface); }
 .experiment .case-outcome p { margin: 4px 0 0; }
+
+.vt-body:has(> .vt-rail[hidden]) { display:block }
+.vt-disclosure { display:none }
+.vt-rail [data-lesson-rail] { display:grid; gap:2px }
+.vt-rail [data-lesson-rail] a:first-child { color:var(--vt-mint); margin-bottom:6px }
+.vt-rail .vt-no { font:11px/1.6 var(--mono); color:var(--vt-muted); align-self:flex-start }
+.vt-rail [aria-current] .vt-no { color:inherit }
+.vt-rail a { padding:9px 10px; overflow-wrap:anywhere }
+.vt-rail .az { position:static; max-height:none; display:grid; grid-template-columns:repeat(4,1fr); padding:0 5px }
+.vt-rail .az a { padding:0; border-radius:6px; min-width:0 }
+.foot-row { align-items:flex-start; margin-top:28px }
+.foot-row .foot-group { flex-direction:column; font-size:.95rem; gap:7px }
+.foot-group strong { margin-bottom:4px; color:var(--ink) }
+.theme-pick { min-inline-size:0; flex-wrap:wrap }
+.copy { flex-basis:100% }
+@media(max-width:1050px) {
+  .vt-body .vt-rail:not([hidden]) { display:block; border:0; padding:14px 16px 0; max-width:var(--max); margin:auto }
+  .vt-body:has(main.wide) .vt-rail { max-width:none }
+  .vt-disclosure { display:flex; align-items:center; width:100%; gap:10px; text-align:left; font:500 14px/1.4 var(--sans); padding:11px 13px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:7px; cursor:pointer }
+  .vt-disclosure svg { width:17px; height:17px; flex:none }
+  .vt-disclosure svg:last-child { margin-left:auto }
+  .vt-disclosure[aria-expanded="true"] svg:last-child { transform:rotate(180deg) }
+  .vt-disclosure[aria-expanded="false"] + nav { display:none }
+  .vt-rail nav { position:static; margin-top:5px; max-height:48dvh; background:var(--surface); padding:6px; border:1px solid var(--line); border-radius:7px }
+  .vt-rail small:first-child { display:none }
+  .vt-rail .az { grid-template-columns:repeat(7,1fr) }
+}
+@media(max-width:580px) {
+  .foot-row .brand { flex-basis:100% }
+  .theme-pick button { padding:8px }
+}
+@media(max-width:1050px) {
+  .g-tools { top:110px }
+  .vh-tools .account-btn { padding:0 8px }
+  .vh-tools .account-btn span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+}

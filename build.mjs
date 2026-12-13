@@ -82,9 +82,9 @@ const modIcon = (slug) => MODULE_ICONS[slug] || "book";
 const logo = `<img class="logo logo-l vh-logo vh-logo-l" src="/vendara-logo.png" alt="" aria-hidden="true"><img class="logo logo-d vh-logo vh-logo-d" src="/vendara-logo-dark.png" alt="" aria-hidden="true">`;
 
 // Runs before the page paints so a saved theme never flashes. "tb-theme" is light, dark, or unset (match device).
-const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
+const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark"||t==="black")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-// Pages of the private Desk (served at /desk/). Keep in step with DESK_PAGES in crypto-command-center/src/routes/__root.tsx.
+// Pages of the private Desk (served at /desk/). Keep in step with DESK_PAGES in vendara-desk/src/routes/__root.tsx.
 const terminalPaths = {
   "Home": "M3 10 12 3l9 7v10H15v-7H9v7H3Z",
   "Courses": "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
@@ -116,29 +116,33 @@ const navNames = {
   "/glossary/": "Glossary",
   "/about/": "About"
 };
-const DESK_PAGES = [["/desk/", "Overview"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
+const DESK_PAGES = [["/desk/", "Overview"], ["/desk/markets/", "Markets"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
 const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about], ...(OWNER_GATE ? [["/desk/", "Desk"]] : [])];
-const sidebarGroups = [["/learn/"], ["/explain/", "/glossary/", "/about/"]];
-const sidebarPaths = new Set(sidebarGroups.flat());
+const resourcePaths = new Set(["/explain/", "/glossary/", "/about/"]);
+const railLink = (href, label, active = false, prefix = "") =>
+  `<a href="${esc(href)}"${active ? ' aria-current="page"' : ""}>${prefix}<span>${esc(label)}</span></a>`;
+const numbered = (index) => `<span class="vt-no">${String(index + 1).padStart(2, "0")}</span>`;
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
 
-function page(urlPath, title, content, { description = siteDesc(), wide = false } = {}) {
+function renderPage(urlPath, title, content, { description = siteDesc(), wide = false, rail = "" } = {}) {
   const section = urlPath === "/account/" ? "Settings" : navNames[urlPath];
   const fullTitle = title ? `${title} · ${cfg.name}` : `${cfg.name}: ${tagline()}`;
-  const links = nav().filter(([href]) => !sidebarPaths.has(href)).map(([href, label]) => {
-    const cur = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
-    if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${navGlyph("Desk")}${label}${icon("chevron")}</a>`;
-    return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${navGlyph(navNames[href])}${label}</a>`;
-  }).join("");
-  const deskMenu = OWNER_GATE ? `<div class="vh-drop" data-desk-menu hidden><div class="vh-drop-in"><div class="vh-menu" role="menu">${DESK_PAGES.map(([href, label]) => `<a href="${href}" role="menuitem">${navGlyph(label)}${label}</a>`).join("")}</div></div></div>` : "";
-  const rail = (keys) => nav().filter(([href]) => keys.includes(href)).map(([href,label]) => {
-    const current = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
-    return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${navGlyph(navNames[href])}${esc(label)}</a>`;
-  }).join("");
-  const sections = L.code === "es" ? ["Aprender", "Recursos"] : ["Learn", "Resources"];
-  const footLinks = nav().map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
+  const es = L.code === "es";
+  const resources = es ? "Recursos" : "Resources";
+  const grouped = nav().filter(([href]) => resourcePaths.has(href));
+  const primary = nav().filter(([href]) => !resourcePaths.has(href));
+  const headerLink = ([href, label]) => railLink(href, label, href === "/" ? urlPath === "/" : urlPath.startsWith(href), navGlyph(navNames[href]));
+  const links = primary.filter(([href]) => href !== "/desk/").map(headerLink).join("");
+  const deskMenu = OWNER_GATE ? `<details class="vh-pop vh-desk" name="header">
+    <summary>${navGlyph("Desk")}Desk${icon("chevron")}</summary>
+    <div class="vh-menu">${DESK_PAGES.map(([href, label]) => railLink(href, label, false, navGlyph(label))).join("")}</div>
+  </details>` : "";
+  const footLinks = items => items.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("");
+  const themes = [["light", L.light], ["dark", L.dark], ["black", es ? "Negro" : "Black"], ["auto", L.auto]]
+    .map(([value, label]) => `<button type="button" data-set="${value}">${label}</button>`).join("");
+  const outline = es ? "En esta página" : "On this page";
   const other = STR[OTHER[L.code]];
   let html = `<!doctype html>
 <html lang="${L.code}"${ACCOUNTS ? ' class="accounts-on"' : ""}>
@@ -169,21 +173,25 @@ ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/ex
 <header class="vh">
   <div class="vh-in">
     <a class="vh-brand" href="/">${logo}<span>${esc(cfg.name)}</span></a>
-    <nav class="vh-nav" aria-label="${L.code === 'es' ? 'Principal' : 'Main'}">${links}</nav>
+    <nav class="vh-nav" aria-label="${L.code === 'es' ? 'Principal' : 'Main'}">${links}${deskMenu}</nav>
     <div class="vh-tools">
+      <details class="vh-pop vh-resources" name="header">
+        <summary aria-label="${resources}">${navGlyph("Articles")}<span>${resources}</span>${icon("chevron")}</summary>
+        <div class="vh-menu">${grouped.map(headerLink).join("")}</div>
+      </details>
       <a class="vh-lang" href="@@SWITCH@@" hreflang="${other.code}" lang="${other.code}" title="${esc(other.switchTitle)}" data-lang-switch>${L.switchLabel}</a>
       ${ACCOUNTS ? `<a class="account-btn" href="/account/" data-account-link${urlPath === "/account/" ? ' aria-current="page"' : ""}>${icon("user")}<span data-account-label>${L.signIn}</span></a>` : ""}
-      <button class="vh-theme" type="button" data-theme-toggle aria-label="${esc(L.toDark)}">${icon("moon", "i-moon")}${icon("sun", "i-sun")}</button>
+      <details class="vh-pop" name="header">
+        <summary class="vh-theme" aria-label="${L.theme}">${icon("moon", "i-moon")}${icon("sun", "i-sun")}</summary>
+        <div class="vh-menu" role="group" aria-label="${L.theme}" data-theme-pick>${themes}</div>
+      </details>
     </div>
   </div>
-  ${deskMenu}
 </header>
 <div class="vt-body">
-<aside class="vt-rail">
-  <nav aria-label="${L.code === 'es' ? 'Secciones' : 'Sections'}">
-    <small>${sections[0]}</small>${rail(sidebarGroups[0])}
-    <small>${sections[1]}</small>${rail(sidebarGroups[1])}
-  </nav>
+<aside class="vt-rail"${rail ? "" : " hidden"}>
+  <button type="button" class="vt-disclosure" aria-expanded="false" aria-controls="section-links">${icon("list")}<span>${outline}</span>${icon("chevron")}</button>
+  <nav id="section-links" aria-label="${es ? 'Secciones' : 'Sections'}">${rail}</nav>
 </aside>
 <main id="main" class="wrap${wide ? " wide" : ""}">
 ${section && urlPath !== "/" ? content.replace("<h1>", `<h1>${navGlyph(section)}`) : content}
@@ -197,8 +205,9 @@ ${section && urlPath !== "/" ? content.replace("<h1>", `<h1>${navGlyph(section)}
     </div>
     <div class="foot-row">
       <a class="brand small" href="/">${logo}<span>${esc(cfg.name)}</span></a>
-      <nav aria-label="Footer">${footLinks}<a href="/privacy/">${L.privacy}</a>${OWNER_GATE ? `<form method="post" action="/api/auth/owner" class="inline-form"><input type="hidden" name="logout" value="1"><button class="text-button" type="submit">${L.code === "es" ? "Cerrar sesión" : "Sign out"}</button></form>` : ""}</nav>
-      <fieldset class="theme-pick" data-theme-pick><legend>${L.theme}</legend><button type="button" data-set="light">${L.light}</button><button type="button" data-set="dark">${L.dark}</button><button type="button" data-set="auto">${L.auto}</button></fieldset>
+      <nav aria-label="${es ? "Principal al pie" : "Footer"}" class="foot-group"><strong>Vendara</strong>${footLinks(primary)}</nav>
+      <nav aria-label="${resources}" class="foot-group"><strong>${resources}</strong>${footLinks(grouped)}<a href="/privacy/">${L.privacy}</a>${OWNER_GATE ? `<form method="post" action="/api/auth/owner" class="inline-form"><input type="hidden" name="logout" value="1"><button class="text-button" type="submit">${L.code === "es" ? "Cerrar sesión" : "Sign out"}</button></form>` : ""}</nav>
+      <fieldset class="theme-pick" data-theme-pick><legend>${L.theme}</legend>${themes}</fieldset>
       <p class="copy">&copy; ${new Date().getFullYear()} ${esc(cfg.name)}</p>
     </div>
   </div>
@@ -290,6 +299,33 @@ function buildSite(lang) {
     const d = read(f);
     return { ...d, fallback, slug: slugOf(f), url: `/articles/${slugOf(f)}/` };
   }).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
+
+  // Both lesson views use the same module until a validated ?topic path takes over.
+  const catalogue = [
+    ...studyThemes.map(course => ({ ...course, url: `/course/topics-${course.slug}/` })),
+    ...themes.map(course => ({ ...course, url: themeUrl(course.slug) })),
+  ];
+  function sectionLinks(url) {
+    if (url.startsWith("/course/")) {
+      const current = lessons.find(l => url === l.url || url === `${l.url}steps/`);
+      const all = railLink("/course/", L.allCourses, url === "/course/", navGlyph("Courses"));
+      if (current) {
+        const group = themesBySlug.get(current.module) || modOf(current.module);
+        return `${all}<div data-lesson-rail>${railLink(moduleUrl(current.module), group.title, false, icon("back", "vt-icon"))}
+          ${lessons.filter(l => l.module === current.module).map((l, i) => railLink(l.url, l.meta.title, current === l, numbered(i))).join("")}</div>`;
+      }
+      if (url === foundationsUrl) return `${all}<small>${L.allModules}</small>` +
+        mods.map((m, i) => railLink("#" + m.slug, m.title, false, numbered(i))).join("");
+      return `<small>${L.nav.course}</small>${all}` +
+        catalogue.map((c, i) => railLink(c.url, c.title, url === c.url, numbered(i))).join("") +
+        `<small>${LEARN[L.code].nav}</small>${railLink("/learn/", L.dailyPractice, false, navGlyph("Today"))}`;
+    }
+    if (url.startsWith("/articles/")) return `<small>${L.nav.articles}</small>` +
+      railLink("/articles/", L.allArticles, url === "/articles/", navGlyph("Articles")) +
+      articles.map(a => railLink(a.url, a.meta.title, url === a.url)).join("");
+    return "";
+  }
+  const page = (url, title, content, options) => renderPage(url, title, content, { rail: sectionLinks(url), ...options });
 
   const isCore = (l) => !l.meta.kind;
 
@@ -558,10 +594,12 @@ ${market}`, { wide: true, description: h.meta.description });
     }))).replace(/</g, "\\u003c");
     const action = `<a class="btn" href="${firstLesson}" data-foundations-action><span data-foundations-action-label>${L.startCourse}</span>${icon("arrow", "icon xs")}</a>`;
     const lessonData = `<script type="application/json" data-foundations-lessons>${foundationsLessons}</script>`;
-    const cards = [
-      ...studyThemes.map((course) => ({ ...course, url: `/course/topics-${course.slug}/`, lessons: studyLessons(course) })),
-      ...themes.map((course) => ({ ...course, url: themeUrl(course.slug), lessons: lessons.filter((lesson) => lesson.module === course.slug && isCore(lesson)) })),
-    ];
+    const cards = catalogue.map(course => ({
+      ...course,
+      lessons: themesBySlug.has(course.slug)
+        ? lessons.filter(l => l.module === course.slug && isCore(l))
+        : studyLessons(course),
+    }));
     const themesHtml = cards.map((course) => `<li class="course-option">
   <img class="course-cover" src="/course-covers/${esc(course.image)}.webp" alt="" width="768" height="432" loading="lazy">
   <h3>${esc(course.title)}</h3>
@@ -731,7 +769,7 @@ ${progress(lessonCount(course.slug))}
     const goalOpts = [1, 2, 3, 4, 5, 6, 7].map((n) => `<option value="${n}">${n}</option>`).join("");
     page("/learn/", LC.title, `${pageHead(LC.eyebrow, LC.title, LC.lead)}
 <div class="learn" data-learn data-src="${P}/learn-data.json">
-  <section class="learn-today" data-learn-today>
+  <section class="learn-today" data-outline="${esc(LC.title)}" data-learn-today>
     <label class="learn-goal" for="learn-course">${esc(LC.chooseCourse)} <select id="learn-course" data-learn-course><option value="">${esc(LC.beginnerPath)}</option></select></label>
     <p class="fine">${esc(LC.courseHint)}</p>
     <p class="learn-status" data-learn-status role="status">${esc(LC.loading)}</p>
@@ -746,7 +784,7 @@ ${progress(lessonCount(course.slug))}
     <section class="learn-box"><h2>${esc(LC.weak)}</h2><p class="fine">${esc(LC.weakNote)}</p><ul class="learn-weak" data-learn-weak></ul></section>
     <section class="learn-box wide"><h2>${esc(LC.topics)}</h2><p class="fine">${esc(LC.topicsNote)}</p><ul class="learn-topics" data-learn-topics></ul></section>
     <section class="learn-box wide" id="map"><h2>${esc(LC.map)}</h2><p class="fine">${esc(LC.mapNote)}</p><ul class="map-legend" data-learn-legend></ul><div class="learn-map" data-learn-map></div></section>
-    <section class="learn-save wide">${icon("info", "icon sm")}<div><p>${esc(OWNER_GATE ? LC.savedOwner : LC.saved)}</p>
+    <section class="learn-save wide" data-outline="${L.code === "es" ? "Mis datos" : "My data"}">${icon("info", "icon sm")}<div><p>${esc(OWNER_GATE ? LC.savedOwner : LC.saved)}</p>
       <p class="learn-save-tools"><button type="button" class="text-button" data-learn-export>${esc(LC.exportBtn)}</button><button type="button" class="text-button" data-learn-import>${esc(LC.importBtn)}</button><button type="button" class="text-button" data-learn-reset>${esc(LC.resetBtn)}</button><input type="file" accept="application/json,.json" data-learn-import-file hidden></p>
       <p class="fine" data-learn-save-msg role="status"></p></div></section>
   </div>
@@ -947,7 +985,7 @@ for (const lang of ["en", "es"]) stats[lang] = buildSite(lang);
 L = STR.en;
 
 // 404 + assets
-page("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
+renderPage("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
 fs.renameSync(path.join(out, "404-tmp/index.html"), path.join(out, "404.html"));
 fs.rmSync(path.join(out, "404-tmp"), { recursive: true });
 // Owner sign-in page: standalone (no menu, so it links to nothing private), English + Spanish together.

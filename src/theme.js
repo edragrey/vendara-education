@@ -1,29 +1,58 @@
-// Theme switch: Light, Dark, or Match device. The choice is saved in localStorage "tb-theme".
+// The Desk shares this preference. An absent key follows the device.
 (() => {
   const root = document.documentElement;
   const media = matchMedia("(prefers-color-scheme: dark)");
-  const saved = () => { try { return localStorage.getItem("tb-theme") || "auto"; } catch { return "auto"; } };
-  const isDark = (choice) => choice === "dark" || (choice === "auto" && media.matches);
+  const saved = () => {
+    try {
+      const value = localStorage.getItem("tb-theme");
+      if (["light", "dark", "black"].includes(value)) return value;
+    } catch {}
+    return "auto";
+  };
+  let choice = saved();
 
-  function apply(choice) {
-    if (choice === "auto") delete root.dataset.theme; else root.dataset.theme = choice;
-    const dark = isDark(choice);
-    // Phone browser bar colour follows the chosen theme, not only the device.
+  function apply() {
+    if (choice === "auto") delete root.dataset.theme;
+    else root.dataset.theme = choice;
+    const dark = choice === "auto" ? media.matches : choice !== "light";
     document.querySelectorAll("meta[data-tc]").forEach((m) => {
-      if (choice === "auto") m.media = `(prefers-color-scheme: ${m.dataset.tc})`;
-      else m.media = m.dataset.tc === (dark ? "dark" : "light") ? "all" : "not all";
+      if (m.dataset.tc === "dark") m.content = choice === "black" ? "#050505" : "#0d1114";
+      m.media = m.dataset.tc === (dark ? "dark" : "light") ? "all" : "not all";
     });
-    const btn = document.querySelector("[data-theme-toggle]");
-    if (btn) btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     document.querySelectorAll("[data-theme-pick] button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === choice)));
   }
-  function choose(choice) {
-    try { if (choice === "auto") localStorage.removeItem("tb-theme"); else localStorage.setItem("tb-theme", choice); } catch {}
-    apply(choice);
-  }
 
-  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => choose(isDark(saved()) ? "light" : "dark"));
-  document.querySelectorAll("[data-theme-pick] button").forEach((b) => b.addEventListener("click", () => choose(b.dataset.set)));
-  media.addEventListener("change", () => { if (saved() === "auto") apply("auto"); });
-  apply(saved());
+  const menus = document.querySelectorAll(".vh-pop");
+  function close(menu, restore) {
+    menu.open = false;
+    if (restore) menu.querySelector("summary").focus();
+  }
+  for (const menu of menus) {
+    menu.addEventListener("toggle", () => {
+      if (menu.open) menus.forEach(other => { if (other !== menu) close(other); });
+    });
+  }
+  function dismiss(e) {
+    menus.forEach(menu => { if (menu.open && !menu.contains(e.target)) close(menu); });
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") menus.forEach(menu => { if (menu.open) close(menu, true); });
+  });
+  document.querySelectorAll("[data-theme-pick] button").forEach(b => b.addEventListener("click", () => {
+    choice = b.dataset.set;
+    try {
+      if (choice === "auto") {
+        localStorage.removeItem("tb-theme");
+        localStorage.removeItem("ccc-theme");
+      } else localStorage.setItem("tb-theme", choice);
+    } catch {}
+    apply();
+    const menu = b.closest(".vh-pop");
+    if (menu) close(menu, true);
+  }));
+  media.addEventListener("change", () => { if (choice === "auto") apply(); });
+  window.addEventListener("storage", e => { if (e.key === "tb-theme") { choice = saved(); apply(); } });
+  apply();
 })();

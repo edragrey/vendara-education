@@ -36,7 +36,7 @@ export function explainerPage(language, esc) {
           <p class="explain-fine">${t.account}</p><p class="explain-fine">${t.privacy}</p>
         </form>
       </section>
-      <section class="explain-workspace" aria-label="${t.resultLabel}" aria-busy="false">
+      <section class="explain-workspace" data-outline="${esc(t.resultLabel)}" aria-label="${t.resultLabel}" aria-busy="false">
         <div id="explain-empty" class="explain-empty">
           <span class="explain-book" aria-hidden="true">Aa<span>↘</span></span>
           <h2>${t.emptyTitle}</h2><p>${t.emptyText}</p>
