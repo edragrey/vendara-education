@@ -83,3 +83,26 @@ export function archiveByDesk(items) {
   const rank = (d) => (d.agent === GLOBAL_AGENT ? -1 : d.period === "daily" ? 0 : 1);
   return [...desks.values()].sort((a, b) => rank(a) - rank(b) || TODAY_GROUPS.indexOf(a.group) - TODAY_GROUPS.indexOf(b.group) || a.agent.localeCompare(b.agent));
 }
+
+// Strip only redundant front matter. A different date or a subtitle is content.
+export function isEditionHeading(text, day) {
+  const match = /^(?:global brief|resumen global)\s*[:—–-]?\s*(.*)$/i.exec(text.trim());
+  if (!match) return false;
+  if (!match[1]) return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return false;
+  const date = new Date(day + "T12:00:00Z");
+  if (!Number.isFinite(date.getTime())) return false;
+  const normal = value => value.toLowerCase().replace(/[,\s]+/g, " ").trim();
+  const dates = [day];
+  for (const locale of ["en-GB", "en-US", "es-ES"]) {
+    for (const dateStyle of ["full", "long", "medium"]) {
+      dates.push(date.toLocaleDateString(locale, { dateStyle, timeZone: "UTC" }));
+    }
+  }
+  return dates.some(value => normal(value) === normal(match[1]));
+}
+
+export function sameHeadline(text, title) {
+  const clean = value => String(value || "").trim().replace(/\s+/g, " ").replace(/[.。]$/, "").toLowerCase();
+  return !!title && clean(text) === clean(title);
+}
