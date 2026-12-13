@@ -13,7 +13,7 @@ An **order** is your instruction to the market. The type of order decides how an
 
 Buy or sell **now** at the best price available.
 
-- Fills immediately.
+- Seeks immediate execution at the best available price. The final price can vary.
 - You pay the spread and may get a worse price on a big order (slippage).
 - Use it when getting in or out matters more than a few cents.
 
@@ -21,11 +21,11 @@ Buy or sell **now** at the best price available.
 
 Buy or sell **only at your price or better**.
 
-- A buy limit sits below the current price. A sell limit sits above.
-- You control the price, but it **may never fill** if the market doesn't reach it.
-- Often cheaper in fees, because you add to the order book instead of taking from it.
+- A buy limit sets the most you will pay. A sell limit sets the least you will accept.
+- An order that matches an available quote can fill immediately. A resting order **may never fill**.
+- Fees depend on the venue and whether your order adds or removes liquidity.
 
-> **Hypothetical example.** A coin trades at $100. You place a buy limit at $98. If it drops to $98, you buy. If it never does, you don't, and nothing is lost.
+> **Hypothetical example.** A coin trades at $100. You place a buy limit at $98. You can only pay $98 or less. Even if the price touches $98, other orders may be ahead of yours.
 
 ## Stop order
 

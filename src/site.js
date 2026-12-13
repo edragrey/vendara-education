@@ -629,3 +629,55 @@ if (accountsOn) loadAccount(); else if (acctPage) applyAccount({ enabled: false 
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-desk-menu]")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 })();
+
+// Short, ungraded practice. An attempt never changes progress or leaves this page.
+document.querySelectorAll("[data-experiment]").forEach((card) => {
+  const controls = card.querySelector(".case-controls");
+  const choices = [...card.querySelectorAll("[data-choice]")];
+  const input = card.querySelector("input");
+  const retry = card.querySelector("[data-retry]");
+  const outcome = card.querySelector(".case-outcome");
+  const explanation = card.querySelector("details");
+  const result = explanation.querySelector("p");
+  explanation.hidden = true;
+  controls.hidden = false;
+  function reveal(correct) {
+    const label = document.createElement("strong");
+    label.className = correct ? "case-right" : "case-review";
+    label.textContent = correct ? t("That's right.", "Correcto.") : t("Check the reasoning.", "Revisa el razonamiento.");
+    outcome.replaceChildren(label, result.cloneNode(true));
+    retry.hidden = false;
+  }
+  choices.forEach((button) => button.addEventListener("click", () => {
+    choices.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+    reveal(button.hasAttribute("data-correct"));
+  }));
+  function clear() {
+    outcome.replaceChildren();
+    retry.hidden = true;
+    input?.removeAttribute("aria-invalid");
+    choices.forEach((button) => button.setAttribute("aria-pressed", "false"));
+  }
+  if (input) {
+    function check() {
+      const value = input.value.trim().replace(",", ".");
+      if (!/^(?:\d+\.?\d*|\.\d+)$/.test(value)) {
+        input.setAttribute("aria-invalid", "true");
+        outcome.textContent = t("Enter a number without units, for example 2.5.", "Escribe una cifra sin unidades, por ejemplo 2,5.");
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      reveal(Number(value) === Number(input.dataset.solution));
+    }
+    input.addEventListener("input", clear);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); check(); }
+    });
+    card.querySelector("[data-check]").addEventListener("click", check);
+  }
+  retry.addEventListener("click", () => {
+    if (input) input.value = "";
+    clear();
+    (input || choices[0]).focus();
+  });
+});

@@ -1,0 +1,1864 @@
+{
+  "your-one-page-trade-plan": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A friend will test your plan without you. Which entry can they reproduce?",
+      "choices": [
+        "A strong finish",
+        "Daily close above $20"
+      ],
+      "why": "At $19.90 after a big rise, two people could disagree about “strong”. Both can check the closing price against $20."
+    },
+    "es": {
+      "question": "Alguien va a probar tu plan sin ti. ¿Qué entrada puede reproducir?",
+      "choices": [
+        "Un cierre fuerte",
+        "Cierre diario por encima de 20 $"
+      ],
+      "why": "Tras una gran subida hasta 19,90 $, dos personas pueden discrepar sobre qué es «fuerte». Ambas pueden comparar el cierre con 20 $."
+    }
+  },
+  "trading-styles": {
+    "correctIndex": 0,
+    "en": {
+      "question": "You can check prices only on Sundays. Which plan can you actually review on schedule?",
+      "choices": [
+        "Weekly closes",
+        "Five-minute breakouts"
+      ],
+      "why": "A five-minute signal can appear and disappear during work. The weekly review fits the time you have."
+    },
+    "es": {
+      "question": "Solo puedes mirar precios los domingos. ¿Qué plan puedes revisar a tiempo?",
+      "choices": [
+        "Cierres semanales",
+        "Rupturas de cinco minutos"
+      ],
+      "why": "Una señal de cinco minutos puede desaparecer mientras trabajas. La revisión semanal encaja en tu horario."
+    }
+  },
+  "entries": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Your rule requires a close above 50. The high is 52 and the close is 49. Record the entry?",
+      "choices": [
+        "Wait",
+        "Record it"
+      ],
+      "why": "The high tells you 52 traded during the session. The closing price missed the trigger by one point."
+    },
+    "es": {
+      "question": "Tu regla exige un cierre superior a 50. El máximo es 52 y el cierre es 49. ¿Anotas una entrada?",
+      "choices": [
+        "Espero",
+        "La anoto"
+      ],
+      "why": "El máximo indica que se negoció a 52 durante la sesión. Al cierre faltó un punto para llegar a 50."
+    }
+  },
+  "exits": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A paper trade expires after three sessions. You still like the idea on day three. What belongs in the original test?",
+      "choices": [
+        "A fourth session",
+        "The timed exit"
+      ],
+      "why": "Keeping it another day tests a different rule. Record the scheduled exit and test the extension separately."
+    },
+    "es": {
+      "question": "Una operación simulada vence tras tres sesiones. La idea aún te gusta al tercer día. ¿Qué registras en la prueba original?",
+      "choices": [
+        "Una cuarta sesión",
+        "La salida prevista"
+      ],
+      "why": "Añadir un día cambia la regla. Registra la salida prevista y prueba la prórroga por separado."
+    }
+  },
+  "a-plan-for-taking-profits": {
+    "answer": 20,
+    "en": {
+      "question": "You buy 10 units at $10, sell five at $14 and five at $10. Profit in dollars before fees?",
+      "why": "Five units earned $4 each. The second half broke even, so only $20 of the $40 peak gain was realised."
+    },
+    "es": {
+      "question": "Compras 10 unidades a 10 $, vendes cinco a 14 $ y cinco a 10 $. ¿Beneficio en dólares antes de comisiones?",
+      "why": "Cinco unidades ganaron 4 $ cada una. La otra mitad quedó a cero. Realizaste 20 $ de los 40 $ que llegaste a ver."
+    }
+  },
+  "trailing-stops-and-letting-winners-run": {
+    "answer": 24,
+    "en": {
+      "question": "A trailing stop stays $3 below the highest price. Price goes 20 → 27 → 25. Where is the trigger now, in dollars?",
+      "why": "The high stays at $27. Subtract $3 to get $24. The pullback does not lower the trigger. Execution can differ."
+    },
+    "es": {
+      "question": "Un stop móvil sigue al máximo a 3 $ de distancia. El precio pasa de 20 a 27 y luego a 25. ¿A qué precio en dólares se activa ahora?",
+      "why": "El máximo sigue en 27 $. Al restar 3 $ quedan 24 $. La caída no baja el umbral. El precio de ejecución puede variar."
+    }
+  },
+  "protecting-a-big-win": {
+    "answer": 20,
+    "en": {
+      "question": "You own ten units bought at $4. At $9 you sell four. How many dollars of profit have you locked in before costs?",
+      "why": "Four sold × $5 gain = $20. The remaining six still carry $30 of paper gains that can disappear."
+    },
+    "es": {
+      "question": "Tienes diez unidades compradas a 4 $. A 9 $ vendes cuatro. ¿Cuántos dólares de beneficio has realizado antes de gastos?",
+      "why": "Cuatro ventas × 5 $ de ganancia = 20 $. Los 30 $ de las seis unidades restantes aún pueden desaparecer."
+    }
+  },
+  "managing-an-open-trade": {
+    "answer": 20,
+    "en": {
+      "question": "Ten units fall by $1 each. You add ten more. What would another $1 fall cost in dollars across both lots?",
+      "why": "The next move affects all 20 units. A lower average entry price can hide a larger exposure."
+    },
+    "es": {
+      "question": "Diez unidades caen 1 $ cada una. Añades otras diez. ¿Cuántos dólares perderías en total con otra caída de 1 $ por unidad?",
+      "why": "La siguiente caída afecta a las 20 unidades. Un precio medio de entrada más bajo puede ocultar una exposición mayor."
+    },
+    "loss": true
+  },
+  "a-pre-trade-checklist": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Every box is ticked except “maximum loss estimated”. The chart starts moving. Run the paper trade?",
+      "choices": [
+        "Skip that box",
+        "Pause the test"
+      ],
+      "why": "Without an estimate you cannot compare the trade with the limit you set. A faster move leaves that question open."
+    },
+    "es": {
+      "question": "Has marcado todo salvo «pérdida máxima estimada». El precio empieza a moverse. ¿Inicias la simulación?",
+      "choices": [
+        "Me salto esa casilla",
+        "Pauso la prueba"
+      ],
+      "why": "Sin la estimación no puedes comparar la operación con tu límite. Que el precio se acelere no resuelve esa duda."
+    }
+  },
+  "keeping-a-trading-journal": {
+    "correctIndex": 1,
+    "en": {
+      "question": "You have room for one more journal entry before the result. What will help you spot hindsight later?",
+      "choices": [
+        "My target profit again",
+        "What would prove me wrong"
+      ],
+      "why": "A dated reason to abandon the idea lets you check whether you moved the goalposts after seeing the price."
+    },
+    "es": {
+      "question": "Te queda una línea en el diario antes del resultado. ¿Qué te ayudará a detectar el sesgo retrospectivo?",
+      "choices": [
+        "Repetir mi objetivo de beneficio",
+        "Qué refutaría mi idea"
+      ],
+      "why": "Una razón fechada para abandonar la idea permite comprobar si cambiaste el criterio al ver el precio."
+    }
+  },
+  "the-weekly-review": {
+    "answer": 75,
+    "en": {
+      "question": "You followed the plan on six of eight trades. Four earned money. What percentage followed the plan?",
+      "why": "6 ÷ 8 = 75%. The 50% win rate answers a separate question about results."
+    },
+    "es": {
+      "question": "Seguiste el plan en seis de ocho operaciones. Cuatro dieron beneficios. ¿En qué porcentaje cumpliste el plan?",
+      "why": "6 ÷ 8 = 75 %. El 50 % de aciertos responde a otra pregunta sobre los resultados."
+    }
+  },
+  "test-before-you-risk-money": {
+    "correctIndex": 1,
+    "en": {
+      "question": "You designed a rule using January to June. Which sample gives it a fresh test?",
+      "choices": [
+        "January to June again",
+        "Unseen July data"
+      ],
+      "why": "The rule already reflects the first six months. Freeze it before looking at July to see how it travels."
+    },
+    "es": {
+      "question": "Diseñaste una regla con datos de enero a junio. ¿Qué muestra permite probarla con datos nuevos?",
+      "choices": [
+        "Enero a junio otra vez",
+        "Julio sin consultar"
+      ],
+      "why": "La regla ya refleja los primeros seis meses. Déjala fija antes de mirar julio para ver si se sostiene."
+    }
+  },
+  "a-backtest-walkthrough": {
+    "answer": 8,
+    "en": {
+      "question": "A backtest earns 12 risk units over 40 trades before costs. Each costs 0.1 unit. How many units remain?",
+      "why": "Forty small costs add up to 4 units. Subtract those from 12 to get 8, or 0.2 per trade."
+    },
+    "es": {
+      "question": "Una prueba histórica gana 12 unidades de riesgo en 40 operaciones antes de gastos. Cada una cuesta 0,1 unidades. ¿Cuántas quedan?",
+      "why": "Los 40 costes suman 4 unidades. Al restarlas de 12 quedan 8, o 0,2 por operación."
+    }
+  },
+  "when-to-change-your-rules": {
+    "correctIndex": 1,
+    "en": {
+      "question": "You change the entry and the exit together. Results improve. Can you tell which change helped?",
+      "choices": [
+        "Credit the new entry",
+        "Test them separately"
+      ],
+      "why": "Either change or their combination could explain the result. Keep the exit fixed to isolate the entry."
+    },
+    "es": {
+      "question": "Cambias la entrada y la salida a la vez. Mejora el resultado. ¿Puedes saber qué cambio ayudó?",
+      "choices": [
+        "Atribuirlo a la entrada",
+        "Probarlos por separado"
+      ],
+      "why": "Cada cambio o su combinación podría explicarlo. Mantén fija la salida para aislar el efecto de la entrada."
+    }
+  },
+  "a-complete-example-system": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A system needs both an uptrend and a pullback. Price keeps climbing without a dip. What goes in the test log?",
+      "choices": [
+        "No setup",
+        "A missed winner"
+      ],
+      "why": "Only one condition occurred. Counting every rise as a missed entry changes the strategy you are testing."
+    },
+    "es": {
+      "question": "Un sistema exige tendencia alcista y retroceso. El precio sigue subiendo sin pausa. ¿Qué anotas en el registro?",
+      "choices": [
+        "Sin señal",
+        "Una ganancia perdida"
+      ],
+      "why": "Solo se cumplió una condición. Contar cada subida como una entrada perdida cambia la estrategia que pones a prueba."
+    }
+  },
+  "you-finished-what-now": {
+    "correctIndex": 0,
+    "en": {
+      "question": "You finished every lesson but still mix up size and risk. What would demonstrate progress next week?",
+      "choices": [
+        "Solve a new example unaided",
+        "Count completed pages"
+      ],
+      "why": "A fresh example shows exactly where the calculation breaks down. The completion count stays the same either way."
+    },
+    "es": {
+      "question": "Completaste las lecciones pero aún confundes tamaño y riesgo. ¿Qué demostraría progreso la próxima semana?",
+      "choices": [
+        "Resolver un caso nuevo sin ayuda",
+        "Contar páginas completadas"
+      ],
+      "why": "Un caso nuevo muestra en qué paso falla el cálculo. El número de páginas completadas sería el mismo en ambos casos."
+    }
+  },
+  "case-study-terra-ust-collapse": {
+    "answer": 28,
+    "en": {
+      "question": "A token aims to hold $1. You sell 100 units at $0.72. How many dollars below the target value do you receive before fees?",
+      "why": "The target implied $100. The available price returned $72. A target alone cannot guarantee redemption."
+    },
+    "es": {
+      "question": "Un token intenta valer 1 $. Vendes 100 a 0,72 $. ¿Cuántos dólares menos recibes frente al objetivo antes de comisiones?",
+      "why": "El objetivo implicaba 100 $. El precio disponible dio 72 $. Un objetivo por sí solo no garantiza el reembolso."
+    },
+    "loss": true
+  },
+  "case-study-ftx-failure": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Your exchange shows the same balance and prices as yesterday, but withdrawals are frozen. Which risk just appeared?",
+      "choices": [
+        "Access to funds",
+        "A fall in price"
+      ],
+      "why": "The quoted price is unchanged. The issue is whether the custodian can return the assets when asked."
+    },
+    "es": {
+      "question": "Tu plataforma muestra el mismo saldo y los mismos precios que ayer, pero bloquea las retiradas. ¿Qué riesgo se ha manifestado?",
+      "choices": [
+        "Acceso a los fondos",
+        "Una caída del precio"
+      ],
+      "why": "La cotización sigue igual. La duda es si quien custodia los activos puede devolverlos cuando se los pides."
+    }
+  },
+  "case-study-gamestop-squeeze": {
+    "answer": 150,
+    "en": {
+      "question": "A trader sold 10 borrowed shares at $20 and buys them back at $35. How many dollars does the trader lose before fees?",
+      "why": "Buying back costs $350 against $200 received. Those purchases also add demand as other short sellers try to exit."
+    },
+    "es": {
+      "question": "Alguien vendió 10 acciones prestadas a 20 $ y las recompra a 35 $. ¿Cuántos dólares pierde antes de gastos?",
+      "why": "Recomprar cuesta 350 $ frente a los 200 $ recibidos. Esas compras añaden demanda cuando otros vendedores en corto intentan salir."
+    },
+    "loss": true
+  },
+  "taxes-in-plain-words": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A platform export shows sale proceeds only. Which missing record helps reconstruct the gain before tax?",
+      "choices": [
+        "Purchase details and fees",
+        "Today’s quote"
+      ],
+      "why": "A $90 sale could follow a $60 or $110 purchase. Dates, costs and fees preserve that distinction for local tax rules."
+    },
+    "es": {
+      "question": "La plataforma solo muestra el importe de la venta. ¿Qué registro ayuda a reconstruir la ganancia antes de impuestos?",
+      "choices": [
+        "Datos de compra y comisiones",
+        "La cotización actual"
+      ],
+      "why": "Una venta de 90 $ podría seguir a una compra de 60 $ o de 110 $. Fechas, costes y comisiones permiten distinguirlas al aplicar la normativa local."
+    }
+  },
+  "building-a-simple-portfolio": {
+    "answer": 75,
+    "en": {
+      "question": "One holding is worth $300 and the other $100. What percentage of the total is in the larger one?",
+      "why": "$300 ÷ $400 = 75%. Owning two assets does not split the exposure equally."
+    },
+    "es": {
+      "question": "Una inversión vale 300 $ y otra 100 $. ¿Qué porcentaje del total representa la mayor?",
+      "why": "300 $ ÷ 400 $ = 75 %. Tener dos activos no reparte la exposición por igual."
+    }
+  },
+  "rules-regulators-and-scams": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A promoter sends a screenshot of a licence. Where would you check the firm's contact details?",
+      "choices": [
+        "The regulator’s own register",
+        "The link in the message"
+      ],
+      "why": "A copycat can reuse a real licence number. Look up the official register independently and compare the domain and phone number."
+    },
+    "es": {
+      "question": "Un promotor envía una captura de una licencia. ¿Dónde comprobarías los datos de contacto de la empresa?",
+      "choices": [
+        "Registro oficial del supervisor",
+        "Enlace del mensaje"
+      ],
+      "why": "Un suplantador puede copiar un número real. Busca el registro oficial por tu cuenta y compara el dominio y el teléfono."
+    }
+  },
+  "defi-stablecoins-and-nfts": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A pool advertises a high return paid in its own token. What could reduce the dollar value of the reward?",
+      "choices": [
+        "The reward token falls",
+        "More tokens at the same price"
+      ],
+      "why": "Ten tokens at $2 are worth $20. Even fifteen at $1 are worth only $15. Check both quantity and price."
+    },
+    "es": {
+      "question": "Un fondo anuncia una rentabilidad alta pagada en su propio token. ¿Qué puede reducir el valor en dólares del premio?",
+      "choices": [
+        "Que el token pierda valor",
+        "Más tokens al mismo precio"
+      ],
+      "why": "Diez tokens a 2 $ valen 20 $. Incluso quince a 1 $ solo valen 15 $. Comprueba la cantidad y el precio."
+    }
+  },
+  "where-to-go-from-here": {
+    "correctIndex": 0,
+    "en": {
+      "question": "You want to learn whether costs matter in your paper log. Which task gives you evidence?",
+      "choices": [
+        "Compare gross and net results",
+        "Collect more predictions"
+      ],
+      "why": "Subtract fees from the same set of trades. Holding the trades fixed makes the cost visible."
+    },
+    "es": {
+      "question": "Quieres saber si los gastos importan en tu simulación. ¿Qué tarea te aporta pruebas?",
+      "choices": [
+        "Comparar resultados brutos y netos",
+        "Reunir más predicciones"
+      ],
+      "why": "Resta las comisiones de las mismas operaciones. Mantener fija la muestra permite ver el coste."
+    }
+  },
+  "liquidity-why-a-price-really-moves": {
+    "answer": 11,
+    "en": {
+      "question": "Two units are offered at $10 and one at $13. You buy all three. Average price in dollars?",
+      "why": "You pay $33 for three. The cheapest level held only two units."
+    },
+    "es": {
+      "question": "Se ofrecen dos unidades a 10 $ y una a 13 $. Compras las tres. ¿Precio medio en dólares?",
+      "why": "Pagas 33 $ por tres. Solo había dos unidades al mejor precio."
+    }
+  },
+  "who-is-on-the-other-side": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Your resting sell order fills when a buyer accepts your price. Who took liquidity?",
+      "choices": [
+        "The buyer",
+        "The seller"
+      ],
+      "why": "Your offer was already available. The buyer used it up."
+    },
+    "es": {
+      "question": "Tu orden de venta en espera se ejecuta al aceptar alguien tu precio. ¿Quién tomó liquidez?",
+      "choices": [
+        "El comprador",
+        "El vendedor"
+      ],
+      "why": "Tu oferta ya estaba disponible. El comprador la consumió."
+    }
+  },
+  "leverage-as-a-price-force": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A venue closes a losing long by selling into a thin book. Which side absorbs the sale?",
+      "choices": [
+        "Buy orders",
+        "Sell orders"
+      ],
+      "why": "The sale consumes bids. Once the best bid runs out, the next sale may reach a lower price."
+    },
+    "es": {
+      "question": "Una plataforma cierra una posición larga vendiendo en un libro poco profundo. ¿Qué lado absorbe la venta?",
+      "choices": [
+        "Órdenes de compra",
+        "Órdenes de venta"
+      ],
+      "why": "La venta consume ofertas de compra. Al agotarse la mejor, la siguiente venta puede llegar a un precio menor."
+    }
+  },
+  "where-the-money-comes-from-and-goes": {
+    "answer": 200,
+    "en": {
+      "question": "One of 100 identical tokens trades $2 higher. By how many dollars does the quoted market cap rise?",
+      "why": "The last price revalues all 100 tokens. Only one changed hands."
+    },
+    "es": {
+      "question": "Uno de 100 tokens idénticos se negocia 2 $ más caro. ¿Cuántos dólares sube la capitalización?",
+      "why": "El último precio revaloriza los 100 tokens. Solo uno cambió de manos."
+    }
+  },
+  "market-cycles": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Three rebounds failed below the previous peak. Does this prove a new cycle has started?",
+      "choices": [
+        "No",
+        "Yes"
+      ],
+      "why": "Lower highs describe the path so far. A cycle boundary depends on how you define and measure it."
+    },
+    "es": {
+      "question": "Tres rebotes quedaron por debajo del máximo anterior. ¿Prueba esto que ha empezado otro ciclo?",
+      "choices": [
+        "No",
+        "Sí"
+      ],
+      "why": "Los máximos decrecientes describen el recorrido. El límite de un ciclo depende de cómo lo definas y lo midas."
+    }
+  },
+  "bitcoin-bear-markets-in-numbers": {
+    "answer": 75,
+    "en": {
+      "question": "A price peaks at 80 and bottoms at 20. What percentage was lost from the peak?",
+      "why": "The fall is 60. Divide by the starting peak of 80, giving 75%."
+    },
+    "es": {
+      "question": "Un precio toca techo en 80 y cae hasta 20. ¿Qué porcentaje perdió desde el máximo?",
+      "why": "La caída es de 60. Al dividirla entre el máximo de 80 obtienes un 75 %."
+    },
+    "loss": true
+  },
+  "the-halving-in-numbers": {
+    "answer": 40,
+    "en": {
+      "question": "In a toy network, 80 new coins appear each day. Daily issuance after one halving?",
+      "why": "80 ÷ 2 = 40. Existing coins stay in circulation. The change affects the flow of new coins."
+    },
+    "es": {
+      "question": "En una red ficticia se crean 80 monedas al día. ¿Cuántas se crean al día tras un halving?",
+      "why": "80 ÷ 2 = 40. Las monedas existentes siguen en circulación. Cambia el flujo de monedas nuevas."
+    }
+  },
+  "macro-central-banks-rates-and-money": {
+    "answer": 20,
+    "en": {
+      "question": "A variable loan resets from 3% to 5% on $1,000. Extra simple interest in dollars over one year?",
+      "why": "The annual charge moves from $30 to $50. The $20 difference reduces money available for other spending."
+    },
+    "es": {
+      "question": "Un préstamo variable de 1000 $ pasa del 3 % al 5 %. ¿Cuántos dólares más de interés simple pagas en un año?",
+      "why": "El coste anual pasa de 30 $ a 50 $. Quedan 20 $ menos para otros gastos."
+    }
+  },
+  "macro-inflation-the-dollar-and-risk-on-risk-off": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Inflation falls from 6% to 2%. What happens to the average price level over the second year?",
+      "choices": [
+        "Still rises",
+        "Falls"
+      ],
+      "why": "A basket at 106 rises to 108.12. The rate of increase slowed."
+    },
+    "es": {
+      "question": "La inflación baja del 6 % al 2 %. ¿Qué ocurre con el nivel medio de precios en el segundo año?",
+      "choices": [
+        "Sigue subiendo",
+        "Baja"
+      ],
+      "why": "Una cesta de 106 pasa a 108,12. Se ha frenado el ritmo de subida."
+    }
+  },
+  "global-events-and-geopolitics": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A shipping route closes. Which observation first tests the claim that transport costs rose?",
+      "choices": [
+        "Freight quotes",
+        "Headline count"
+      ],
+      "why": "Compare quotes for the same cargo and route before and after. More coverage measures attention."
+    },
+    "es": {
+      "question": "Cierra una ruta marítima. ¿Qué dato permite comprobar si subió el coste del transporte?",
+      "choices": [
+        "Tarifas de transporte",
+        "Número de titulares"
+      ],
+      "why": "Compara tarifas para la misma carga y ruta antes y después. La cantidad de noticias mide atención."
+    }
+  },
+  "where-you-trade": {
+    "answer": 101,
+    "en": {
+      "question": "A venue quotes $99 plus a $3 fee. Another quotes $100 plus $1. Lowest total in dollars for one unit?",
+      "why": "The first totals $102. The second totals $101 despite the higher quote."
+    },
+    "es": {
+      "question": "Un mercado cobra 99 $ más 3 $ de comisión. Otro cobra 100 $ más 1 $. ¿Cuál es el menor coste total en dólares por una unidad?",
+      "why": "El primero suma 102 $. El segundo suma 101 $ aunque su precio anunciado sea mayor."
+    }
+  },
+  "what-a-price-is": {
+    "answer": 49,
+    "en": {
+      "question": "Last trade $50, best bid $49, best ask $51. What price in dollars is available to sell one unit immediately if quotes hold?",
+      "why": "A seller meets the highest buyer at $49. The last trade already happened."
+    },
+    "es": {
+      "question": "Último cruce a 50 $, mejor compra a 49 $ y mejor venta a 51 $. Si nada cambia, ¿a cuántos dólares puedes vender una unidad ahora?",
+      "why": "Quien vende encuentra al mejor comprador a 49 $. La última operación ya pasó."
+    }
+  },
+  "order-types": {
+    "answer": 0,
+    "en": {
+      "question": "At your buy limit, five units are ahead of you in a time-priority queue. Sellers deliver three at that price. How many units do you get?",
+      "why": "The first three go to earlier buyers. Two are still ahead of you even though the price touched your limit."
+    },
+    "es": {
+      "question": "A tu precio límite hay cinco unidades por delante de ti en una cola por orden de llegada. Se venden tres a ese precio. ¿Cuántas recibes?",
+      "why": "Las tres van a compradores anteriores. Aún quedan dos por delante aunque el precio haya tocado tu límite."
+    }
+  },
+  "going-long-and-short": {
+    "answer": 8,
+    "en": {
+      "question": "You sell short two units at $30 and buy them back at $26. Profit in dollars before costs?",
+      "why": "You collected $60 and paid $52 to buy back. A rise would reverse the effect."
+    },
+    "es": {
+      "question": "Vendes en corto dos unidades a 30 $ y las recompras a 26 $. ¿Beneficio en dólares antes de costes?",
+      "why": "Recibiste 60 $ y pagaste 52 $ al recomprar. Una subida tendría el efecto contrario."
+    }
+  },
+  "how-to-read-a-candlestick": {
+    "answer": 3,
+    "en": {
+      "question": "Open 10, high 15, low 8, close 12. How long is the upper wick in price units?",
+      "why": "The body ends at 12. The wick covers the remaining distance to 15."
+    },
+    "es": {
+      "question": "Apertura 10, máximo 15, mínimo 8, cierre 12. ¿Cuántas unidades mide la mecha superior?",
+      "why": "El cuerpo termina en 12. La mecha cubre la distancia restante hasta 15."
+    }
+  },
+  "volume-and-liquidity": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Yesterday had record volume. Today only two units are bid near the price. Can you count on selling 50 there?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "why": "Past turnover describes completed trades. Current bids show how little is available now."
+    },
+    "es": {
+      "question": "Ayer hubo volumen récord. Hoy solo hay demanda de dos unidades cerca del precio. ¿Puedes contar con vender 50 ahí?",
+      "choices": [
+        "Sí",
+        "No"
+      ],
+      "why": "El volumen histórico recoge operaciones realizadas. Las ofertas actuales muestran la escasa demanda disponible."
+    }
+  },
+  "who-else-is-trading": {
+    "correctIndex": 1,
+    "en": {
+      "question": "An airline locks in a future fuel price to protect its budget. Which motive fits?",
+      "choices": [
+        "Speculation",
+        "Hedging"
+      ],
+      "why": "Fuel is already a business cost. Fixing its price reduces uncertainty over that expense."
+    },
+    "es": {
+      "question": "Una aerolínea fija el precio futuro del combustible para proteger su presupuesto. ¿Qué motivo encaja?",
+      "choices": [
+        "Especulación",
+        "Cobertura"
+      ],
+      "why": "El combustible ya es un coste del negocio. Fijar su precio reduce la incertidumbre sobre el gasto."
+    }
+  },
+  "crypto-stocks-and-commodities": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Which holding normally represents a fraction of ownership in a company?",
+      "choices": [
+        "An oil futures contract",
+        "A common share"
+      ],
+      "why": "A share represents equity. The futures contract sets terms for a future transaction."
+    },
+    "es": {
+      "question": "¿Qué activo suele representar una parte de la propiedad de una empresa?",
+      "choices": [
+        "Un futuro de petróleo",
+        "Una acción ordinaria"
+      ],
+      "why": "Una acción representa participación en el capital. El futuro fija condiciones para una operación futura."
+    }
+  },
+  "your-first-paper-trade": {
+    "answer": 5,
+    "en": {
+      "question": "Your paper entry is $12 for five units. Your exit is $11. How many dollars did you lose before costs?",
+      "why": "The loss is $1 on each of five units. Write the total in your log alongside the reason for exiting."
+    },
+    "es": {
+      "question": "En una simulación compras cinco unidades a 12 $ y sales a 11 $. ¿Cuántos dólares pierdes antes de costes?",
+      "why": "Pierdes 1 $ por cada una de las cinco unidades. Anota el total y el motivo de salida."
+    },
+    "loss": true
+  },
+  "write-a-trade-or-pass-plan": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A $30 paper entry has a poor exit worth $21 net. Your rule excludes losses over $6. Keep this setup?",
+      "choices": [
+        "Pass",
+        "Keep it"
+      ],
+      "why": "The loss would be $9, exceeding the limit by $3. A better normal exit cannot fix that breach."
+    },
+    "es": {
+      "question": "Una entrada simulada de 30 $ deja 21 $ netos en una mala salida. Tu regla excluye pérdidas de más de 6 $. ¿Aceptas el caso?",
+      "choices": [
+        "Descartarlo",
+        "Aceptarlo"
+      ],
+      "why": "Perderías 9 $, tres más que el límite. Una salida normal mejor no corrige ese incumplimiento."
+    }
+  },
+  "replay-the-narrative": {
+    "correctIndex": 0,
+    "en": {
+      "question": "At noon, the $80 entry could return just $66. Your limit is $8. Decide before looking ahead.",
+      "choices": [
+        "Pass",
+        "Simulate the buy"
+      ],
+      "why": "The $14 loss exceeds $8. Open the rest of the session below and judge your decision using only the noon evidence."
+    },
+    "es": {
+      "question": "Al mediodía, la entrada de 80 $ podría devolver solo 66 $. Tu límite es 8 $. Decide antes de mirar el desenlace.",
+      "choices": [
+        "Descartarla",
+        "Simular la compra"
+      ],
+      "why": "La pérdida de 14 $ supera los 8 $. Abre el resto de la sesión y evalúa tu decisión solo con la información del mediodía."
+    }
+  },
+  "trends-ranges-support-resistance": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Three dips reversed around 50. A fourth touches 50. Is a bounce guaranteed?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "why": "The earlier reactions identify a zone to observe. Buyers can disappear on the next visit."
+    },
+    "es": {
+      "question": "Tres caídas rebotaron cerca de 50. Otra llega a 50. ¿Está garantizado el rebote?",
+      "choices": [
+        "Sí",
+        "No"
+      ],
+      "why": "Las reacciones anteriores señalan una zona que observar. Los compradores pueden desaparecer en la siguiente visita."
+    }
+  },
+  "market-structure": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Swing highs go 12 → 15 → 17 and lows go 8 → 10 → 13. Which structure fits?",
+      "choices": [
+        "Uptrend",
+        "Range"
+      ],
+      "why": "Both peaks and troughs rise. In a range they tend to revisit similar levels."
+    },
+    "es": {
+      "question": "Los máximos pasan de 12 a 15 y 17. Los mínimos de 8 a 10 y 13. ¿Qué estructura ves?",
+      "choices": [
+        "Tendencia alcista",
+        "Rango"
+      ],
+      "why": "Suben tanto los máximos como los mínimos. En un rango suelen repetirse niveles similares."
+    }
+  },
+  "trendlines-and-channels": {
+    "answer": 14,
+    "en": {
+      "question": "A rising support line passes through 10 on day one and 12 on day three. Extend it to day five. What value is on the line?",
+      "why": "It rises one unit per day. The line reaches 14 even if the market price goes elsewhere."
+    },
+    "es": {
+      "question": "Una línea de soporte pasa por 10 el día uno y por 12 el día tres. Prolóngala hasta el día cinco. ¿Qué valor marca la línea?",
+      "why": "Sube una unidad al día. La línea llega a 14 aunque el precio vaya por otro camino."
+    }
+  },
+  "moving-averages": {
+    "answer": 12,
+    "en": {
+      "question": "Closes are 8, 10, 12, 14. Calculate the latest three-day simple average.",
+      "why": "Drop the oldest value, 8. Add 10 + 12 + 14 and divide 36 by three."
+    },
+    "es": {
+      "question": "Los cierres son 8, 10, 12 y 14. Calcula la última media simple de tres días.",
+      "why": "Descarta el dato más antiguo, 8. Suma 10 + 12 + 14 y divide 36 entre tres."
+    }
+  },
+  "volume-confirming-or-doubting-a-move": {
+    "answer": 2.5,
+    "en": {
+      "question": "Volume averaged 200 units. A breakout trades 500. How many times the average is that?",
+      "why": "500 ÷ 200 = 2.5. More units traded, but the breakout can still fail."
+    },
+    "es": {
+      "question": "El volumen medio era de 200 unidades. En una ruptura se negocian 500. ¿Cuántas veces la media representa?",
+      "why": "500 ÷ 200 = 2,5. Se negociaron más unidades, pero la ruptura aún puede fallar."
+    }
+  },
+  "momentum-and-rsi": {
+    "correctIndex": 1,
+    "en": {
+      "question": "RSI stays above 70 for three sessions. What can you infer from that alone?",
+      "choices": [
+        "A reversal is due today",
+        "Recent gains dominate"
+      ],
+      "why": "Strong recent gains can keep RSI elevated. The indicator has no deadline for a reversal."
+    },
+    "es": {
+      "question": "El RSI supera 70 durante tres sesiones. ¿Qué puedes deducir solo de eso?",
+      "choices": [
+        "Hoy toca un giro",
+        "Predominan las subidas recientes"
+      ],
+      "why": "Las subidas recientes pueden mantener alto el RSI. El indicador no fija una fecha para un giro."
+    }
+  },
+  "macd-in-plain-words": {
+    "answer": 3,
+    "en": {
+      "question": "In a standard MACD, the fast average is 105 and the slow average is 102. What is the MACD line value?",
+      "why": "Fast minus slow gives 105 − 102 = 3. The signal line is a separate calculation."
+    },
+    "es": {
+      "question": "En un MACD estándar, la media rápida es 105 y la lenta 102. ¿Cuánto vale la línea MACD?",
+      "why": "La rápida menos la lenta da 105 − 102 = 3. La línea de señal se calcula aparte."
+    }
+  },
+  "volatility-and-atr": {
+    "answer": 10,
+    "en": {
+      "question": "Yesterday closed at 90. Today’s high is 100 and low 96. What is today’s true range?",
+      "why": "The gap matters. The distance from 90 to 100 exceeds the day’s high-to-low span of 4."
+    },
+    "es": {
+      "question": "Ayer cerró en 90. Hoy el máximo es 100 y el mínimo 96. ¿Cuál es el rango verdadero de hoy?",
+      "why": "El hueco importa. La distancia de 90 a 100 supera el recorrido intradía de 4."
+    }
+  },
+  "bollinger-bands": {
+    "correctIndex": 1,
+    "en": {
+      "question": "The upper and lower bands move closer together. What changed with settings held fixed?",
+      "choices": [
+        "The next move must be up",
+        "Recent dispersion fell"
+      ],
+      "why": "Prices clustered closer to their average. The narrowing leaves the next direction open."
+    },
+    "es": {
+      "question": "Las bandas superior e inferior se acercan sin cambiar los ajustes. ¿Qué ha cambiado?",
+      "choices": [
+        "La próxima subida es segura",
+        "Bajó la dispersión reciente"
+      ],
+      "why": "Los precios se agruparon cerca de la media. El estrechamiento deja abierta la dirección siguiente."
+    }
+  },
+  "chart-patterns": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A pattern requires a close above 40. Price spikes to 42 but closes at 39. Label the chart.",
+      "choices": [
+        "Unconfirmed",
+        "Confirmed breakout"
+      ],
+      "why": "The wick crossed the boundary. The close stayed inside it."
+    },
+    "es": {
+      "question": "Una figura exige cerrar por encima de 40. El precio llega a 42 y cierra en 39. Clasifica el gráfico.",
+      "choices": [
+        "Sin confirmar",
+        "Ruptura confirmada"
+      ],
+      "why": "La mecha cruzó el límite. El cierre quedó dentro."
+    }
+  },
+  "fibonacci-retracements": {
+    "answer": 30,
+    "en": {
+      "question": "A move runs from 20 to 40. Where is the 50% retracement level?",
+      "why": "Half of the 20-point rise is 10. Subtract 10 from the high of 40 to mark 30."
+    },
+    "es": {
+      "question": "El precio pasa de 20 a 40. ¿Dónde está el retroceso del 50 %?",
+      "why": "La mitad del avance de 20 puntos es 10. Resta 10 al máximo de 40 para marcar 30."
+    }
+  },
+  "reading-a-chart-top-down": {
+    "correctIndex": 0,
+    "en": {
+      "question": "The weekly trend falls while the last hour rises. Can both charts be right?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "why": "A one-hour bounce can fit inside a falling week. Attach a timeframe to each observation."
+    },
+    "es": {
+      "question": "La tendencia semanal baja y la última hora sube. ¿Pueden ser correctos ambos gráficos?",
+      "choices": [
+        "Sí",
+        "No"
+      ],
+      "why": "Un rebote de una hora cabe en una semana bajista. Indica el plazo de cada observación."
+    }
+  },
+  "market-cap-supply-and-unlocks": {
+    "answer": 300,
+    "en": {
+      "question": "At $2 each, circulating supply grows from 100 to 150 tokens. Market cap in dollars if price stays fixed?",
+      "why": "150 × $2 = $300. The calculation holds price constant. Actual demand may change."
+    },
+    "es": {
+      "question": "A 2 $ por token, la oferta en circulación sube de 100 a 150. ¿Capitalización en dólares si el precio se mantiene?",
+      "why": "150 × 2 $ = 300 $. El cálculo mantiene fijo el precio. La demanda real puede cambiar."
+    }
+  },
+  "reading-a-crypto-project": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A project claims repeat use. Which figure better tests that claim?",
+      "choices": [
+        "Returning active accounts",
+        "Total followers"
+      ],
+      "why": "Returning accounts record repeated activity. One person may control several accounts, so the count is imperfect."
+    },
+    "es": {
+      "question": "Un proyecto afirma que sus usuarios vuelven. ¿Qué cifra lo comprueba mejor?",
+      "choices": [
+        "Cuentas activas recurrentes",
+        "Total de seguidores"
+      ],
+      "why": "Las cuentas recurrentes muestran actividad repetida. Una persona puede controlar varias cuentas, así que la cifra es imperfecta."
+    }
+  },
+  "reading-a-company": {
+    "answer": 40,
+    "en": {
+      "question": "A company sells $500 of goods and has $460 in total expenses. Profit in dollars?",
+      "why": "Revenue less expenses leaves $40. Sales alone tell you little about the amount retained."
+    },
+    "es": {
+      "question": "Una empresa factura 500 $ y tiene 460 $ de gastos totales. ¿Beneficio en dólares?",
+      "why": "Ingresos menos gastos dejan 40 $. Las ventas por sí solas dicen poco sobre lo que queda."
+    }
+  },
+  "news-and-big-events": {
+    "answer": 4,
+    "en": {
+      "question": "A company reports growth of 8%. The market expected 12%. How many percentage points short was it?",
+      "why": "12 − 8 = 4 points. Growth can be positive and still disappoint expectations."
+    },
+    "es": {
+      "question": "Una empresa crece un 8 %. El mercado esperaba un 12 %. ¿Cuántos puntos porcentuales faltaron?",
+      "why": "12 − 8 = 4 puntos. El crecimiento puede ser positivo y aun así decepcionar."
+    }
+  },
+  "narratives-and-hype-cycles": {
+    "answer": 1,
+    "en": {
+      "question": "Ten viral posts cite the same anonymous screenshot. How many distinct original items of evidence do you have?",
+      "why": "All ten trace back to one unverified image. Repetition increases reach without adding confirmation."
+    },
+    "es": {
+      "question": "Diez publicaciones virales citan la misma captura anónima. ¿Cuántas pruebas originales distintas tienes?",
+      "why": "Las diez parten de una imagen sin verificar. Repetirla amplía su alcance sin aportar confirmación."
+    }
+  },
+  "sentiment-and-market-cycles": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A bullish poll draws responses only from token holders. Who does it describe?",
+      "choices": [
+        "The respondents",
+        "The whole market"
+      ],
+      "why": "People who sold or stayed away are missing. Their views could be quite different."
+    },
+    "es": {
+      "question": "Solo responden propietarios del token a una encuesta optimista. ¿A quién describe?",
+      "choices": [
+        "A quienes respondieron",
+        "A todo el mercado"
+      ],
+      "why": "Faltan quienes vendieron o nunca compraron. Sus opiniones podrían ser muy distintas."
+    }
+  },
+  "what-trading-actually-is": {
+    "answer": 2,
+    "en": {
+      "question": "Buy two units for $8 each and sell at $9 each. What did you earn in dollars before costs?",
+      "why": "You paid $16 and received $18. The $2 difference is the gain before costs."
+    },
+    "es": {
+      "question": "Compras dos unidades a 8 $ cada una y vendes a 9 $ cada una. ¿Cuántos dólares ganas antes de gastos?",
+      "why": "Pagaste 16 $ y recibiste 18 $. La diferencia de 2 $ es la ganancia antes de costes."
+    }
+  },
+  "investing-vs-trading": {
+    "correctIndex": 1,
+    "en": {
+      "question": "An idea depends on a company growing over ten years. Which evidence directly challenges it?",
+      "choices": [
+        "One red candle",
+        "Years of shrinking sales"
+      ],
+      "why": "Repeated declines challenge the growth assumption. One candle tells you about price over a short interval."
+    },
+    "es": {
+      "question": "Una idea depende de que una empresa crezca durante diez años. ¿Qué dato la cuestiona más directamente?",
+      "choices": [
+        "Una vela roja",
+        "Años de ventas en descenso"
+      ],
+      "why": "Las caídas repetidas cuestionan el supuesto de crecimiento. Una vela solo describe el precio durante un intervalo."
+    }
+  },
+  "what-an-etf-is": {
+    "answer": 2,
+    "en": {
+      "question": "Two equally weighted holdings in a fund move +6% and −2%. What is the fund’s percentage return before costs?",
+      "why": "Each contributes half its move. Add 3 percentage points and subtract 1 to get 2%."
+    },
+    "es": {
+      "question": "Dos activos con el mismo peso en un fondo varían +6 % y −2 %. ¿Qué porcentaje gana el fondo antes de costes?",
+      "why": "Cada activo aporta la mitad de su variación. Suma 3 puntos y resta 1 para obtener un 2 %."
+    }
+  },
+  "how-to-use-this-course": {
+    "correctIndex": 1,
+    "en": {
+      "question": "You recognise the worked answer when reading. How could you check whether you can reproduce it?",
+      "choices": [
+        "Reread it twice",
+        "Hide it and try first"
+      ],
+      "why": "Trying from memory exposes the first step you need to revisit. Compare that step with the explanation."
+    },
+    "es": {
+      "question": "Reconoces la solución al leerla. ¿Cómo compruebas si puedes reproducirla?",
+      "choices": [
+        "Leerla dos veces",
+        "Ocultarla e intentarlo"
+      ],
+      "why": "Intentarlo de memoria revela el primer paso que necesitas repasar. Compáralo con la explicación."
+    }
+  },
+  "how-much-to-risk-on-one-trade": {
+    "answer": 4,
+    "en": {
+      "question": "A practice account has $800. Its risk budget for this exercise is 0.5%. How many dollars is that?",
+      "why": "Half a percent means multiplying by 0.005. That gives $4 of planned risk. Actual losses can exceed it."
+    },
+    "es": {
+      "question": "Una cuenta ficticia tiene 800 $. El presupuesto de riesgo del ejercicio es del 0,5 %. ¿Cuántos dólares son?",
+      "why": "Medio punto porcentual equivale aquí a multiplicar por 0,005. Son 4 $ de riesgo previsto. La pérdida real puede ser mayor."
+    }
+  },
+  "size-your-trade-from-your-stop": {
+    "answer": 6,
+    "en": {
+      "question": "A simulated entry is $20 and the planned exit is $18. With $12 of planned risk, how many units fit before costs?",
+      "why": "Each unit risks $2 at that exit. Divide $12 by $2 to get six units. A worse fill increases the loss."
+    },
+    "es": {
+      "question": "Entrada simulada a 20 $ y salida prevista a 18 $. Con 12 $ de riesgo previsto, ¿cuántas unidades caben antes de gastos?",
+      "why": "Cada unidad arriesga 2 $ a esa salida. Divide 12 $ entre 2 $ para obtener seis unidades. Una ejecución peor aumenta la pérdida."
+    }
+  },
+  "stop-losses": {
+    "answer": 10,
+    "en": {
+      "question": "A sell stop triggers at $48 but fills at $46. For five units, how many extra dollars were lost versus the trigger?",
+      "why": "The $2 gap applies to each of five units. The trigger starts the order. The fill determines the proceeds."
+    },
+    "es": {
+      "question": "Un stop de venta se activa a 48 $ y se ejecuta a 46 $. Para cinco unidades, ¿cuántos dólares adicionales se pierden?",
+      "why": "La diferencia de 2 $ afecta a cinco unidades. El umbral activa la orden. La ejecución determina lo que recibes."
+    },
+    "loss": true
+  },
+  "risk-and-reward": {
+    "answer": 3,
+    "en": {
+      "question": "A hypothetical loss is $6 and the target gain is $18. How many units of risk would that gain represent?",
+      "why": "$18 ÷ $6 = 3R. This measures the size of the gain, leaving its probability unknown."
+    },
+    "es": {
+      "question": "Una pérdida hipotética es de 6 $ y la ganancia objetivo de 18 $. ¿Cuántas unidades de riesgo representa esa ganancia?",
+      "why": "18 $ ÷ 6 $ = 3R. Mide el tamaño de la ganancia. Aún desconoces su probabilidad."
+    }
+  },
+  "think-in-probabilities": {
+    "answer": 50,
+    "en": {
+      "question": "A fair independent coin lands heads four times. What is the percentage chance of heads next?",
+      "why": "Independence means the earlier flips do not change the next one. Real trades may share risks."
+    },
+    "es": {
+      "question": "Una moneda equilibrada da cara cuatro veces en lanzamientos independientes. ¿Qué probabilidad porcentual tiene otra cara?",
+      "why": "La independencia hace que los lanzamientos previos no cambien el siguiente. Las operaciones reales pueden compartir riesgos."
+    }
+  },
+  "win-rate-and-expectancy": {
+    "answer": 0.6,
+    "en": {
+      "question": "Four wins earn $6 each and six losses cost $3 each. Average profit in dollars per trade before fees?",
+      "why": "The total is $24 − $18 = $6. Divide by all ten trades, including the losses, to get $0.60."
+    },
+    "es": {
+      "question": "Cuatro aciertos ganan 6 $ cada uno y seis fallos pierden 3 $ cada uno. ¿Beneficio medio en dólares por operación antes de costes?",
+      "why": "El total es 24 $ − 18 $ = 6 $. Divide entre las diez operaciones, incluidas las pérdidas, para obtener 0,60 $."
+    }
+  },
+  "losing-streaks-and-drawdowns": {
+    "answer": 25,
+    "en": {
+      "question": "A balance falls from $200 to $160. What percentage gain from $160 would restore it?",
+      "why": "The missing $40 is a quarter of $160. A 20% rebound reaches only $192."
+    },
+    "es": {
+      "question": "Un saldo cae de 200 $ a 160 $. ¿Qué porcentaje debe ganar desde 160 $ para recuperarse?",
+      "why": "Los 40 $ que faltan son la cuarta parte de 160 $. Un rebote del 20 % solo llega a 192 $."
+    }
+  },
+  "risk-simulator": {
+    "answer": 81,
+    "en": {
+      "question": "Start a simulation at $100. Lose 10% of the remaining balance twice. What is left in dollars?",
+      "why": "The first loss is $10. The second is $9 because it starts from $90. Change the risk in the simulator to compare."
+    },
+    "es": {
+      "question": "Empieza una simulación con 100 $. Pierdes dos veces el 10 % del saldo restante. ¿Cuántos dólares quedan?",
+      "why": "La primera pérdida es de 10 $. La segunda es de 9 $ porque parte de 90 $. Cambia el riesgo en el simulador para comparar."
+    }
+  },
+  "the-hidden-costs": {
+    "answer": 4,
+    "en": {
+      "question": "A trade earns $9 before costs. Entry and exit each cost $2, with $1 of total slippage. Net gain in dollars?",
+      "why": "Subtract both fees and the slippage once. $9 − $4 − $1 leaves $4."
+    },
+    "es": {
+      "question": "Ganas 9 $ antes de gastos. Entrada y salida cuestan 2 $ cada una y el deslizamiento total es 1 $. ¿Ganancia neta en dólares?",
+      "why": "Resta ambas comisiones y el deslizamiento una vez. 9 $ − 4 $ − 1 $ dejan 4 $."
+    }
+  },
+  "diversification-and-correlation": {
+    "answer": 5,
+    "en": {
+      "question": "Three funds each hold the same five shares in equal weights. How many distinct shares do you own through them?",
+      "why": "The same five appear three times. Overlap can leave several funds exposed to the same shock."
+    },
+    "es": {
+      "question": "Tres fondos tienen las mismas cinco acciones con igual peso. ¿A cuántas acciones distintas estás expuesto?",
+      "why": "Las mismas cinco aparecen tres veces. El solapamiento puede exponer varios fondos al mismo golpe."
+    }
+  },
+  "leverage-in-plain-words": {
+    "answer": 10,
+    "en": {
+      "question": "A $500 position uses $100 of margin. If the position falls 2%, what percentage of the margin is lost before costs?",
+      "why": "2% of $500 is $10. Relative to $100 of margin, that loss is 10%."
+    },
+    "es": {
+      "question": "Una posición larga de 500 $ usa 100 $ de margen. Si cae un 2 %, ¿qué porcentaje del margen se pierde antes de gastos?",
+      "why": "El 2 % de 500 $ son 10 $. Frente a 100 $ de margen, la pérdida es del 10 %."
+    },
+    "loss": true
+  },
+  "what-happens-when-you-get-liquidated": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A venue closes a leveraged position when equity falls below $25. Equity reaches $24. Does the trader still control the exit?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "why": "The venue’s threshold was crossed while some equity remained. Liquidation rules vary by venue."
+    },
+    "es": {
+      "question": "Una plataforma cierra la posición apalancada si el capital cae por debajo de 25 $. Quedan 24 $. ¿Controla aún la salida quien opera?",
+      "choices": [
+        "Sí",
+        "No"
+      ],
+      "why": "Se cruzó el umbral cuando aún quedaba capital. Las reglas de liquidación varían según la plataforma."
+    }
+  },
+  "perpetual-futures-and-funding": {
+    "answer": 2,
+    "en": {
+      "question": "A long pays 0.1% funding on $2,000 of exposure for one interval. Cost in dollars?",
+      "why": "$2,000 × 0.001 = $2. The payment applies to exposure even if price stands still."
+    },
+    "es": {
+      "question": "Una posición larga paga un 0,1 % de financiación sobre 2000 $ de exposición durante un intervalo. ¿Coste en dólares?",
+      "why": "2000 $ × 0,001 = 2 $. El pago se aplica a la exposición aunque el precio no se mueva."
+    }
+  },
+  "compare-leveraged-positions": {
+    "answer": 6,
+    "en": {
+      "question": "Two linear long positions each have $600 exposure, with different margins. Price falls 1%. Dollar loss on each before costs or liquidation?",
+      "why": "Both lose $6 because exposure is identical. That same $6 consumes a larger share of the smaller margin."
+    },
+    "es": {
+      "question": "Dos posiciones largas lineales tienen 600 $ de exposición cada una y distinto margen. El precio cae un 1 %. ¿Pérdida en dólares de cada una antes de costes o liquidación?",
+      "why": "Ambas pierden 6 $ porque la exposición coincide. Esos 6 $ consumen una fracción mayor del margen más pequeño."
+    },
+    "loss": true
+  },
+  "staying-safe": {
+    "correctIndex": 1,
+    "en": {
+      "question": "An unexpected message urges you to sign in through a link. How do you check the alert?",
+      "choices": [
+        "Use the message link",
+        "Open the official app yourself"
+      ],
+      "why": "A copied sign-in page can look convincing. Opening the known app keeps you off the sender’s chosen page."
+    },
+    "es": {
+      "question": "Un mensaje inesperado te urge a entrar mediante un enlace. ¿Cómo compruebas el aviso?",
+      "choices": [
+        "Seguir el enlace del mensaje",
+        "Abrir la aplicación oficial por tu cuenta"
+      ],
+      "why": "Una copia de la página de acceso puede parecer auténtica. Abrir la aplicación conocida evita la página elegida por el remitente."
+    }
+  },
+  "market-breadth": {
+    "answer": 30,
+    "en": {
+      "question": "An index rises. Only 18 of its 60 stocks rise. What percentage took part in the rally?",
+      "why": "18 ÷ 60 = 30%. A few large weights can lift the index while most shares lag."
+    },
+    "es": {
+      "question": "Un índice sube. Solo suben 18 de sus 60 acciones. ¿Qué porcentaje participó en la subida?",
+      "why": "18 ÷ 60 = 30 %. Unos pocos valores de gran peso pueden impulsar el índice aunque la mayoría se quede atrás."
+    }
+  },
+  "what-a-bond-is": {
+    "answer": 20,
+    "en": {
+      "question": "A bond pays a 4% annual coupon on a $500 face value. Annual payment in dollars?",
+      "why": "The coupon uses face value. $500 × 0.04 gives $20 even if the market price changes."
+    },
+    "es": {
+      "question": "Un bono paga un cupón anual del 4 % sobre un nominal de 500 $. ¿Pago anual en dólares?",
+      "why": "El cupón se calcula sobre el nominal. 500 $ × 0,04 dan 20 $ aunque cambie el precio de mercado."
+    }
+  },
+  "bond-prices-and-yields": {
+    "answer": 5,
+    "en": {
+      "question": "A bond pays $30 a year and now costs $600. Current yield as a percentage?",
+      "why": "$30 ÷ $600 = 5%. At $750 it would be 4%. This simple measure excludes any gain or loss at maturity."
+    },
+    "es": {
+      "question": "Un bono paga 30 $ al año y ahora cuesta 600 $. ¿Rentabilidad corriente en porcentaje?",
+      "why": "30 $ ÷ 600 $ = 5 %. A 750 $ sería el 4 %. Este cálculo excluye la ganancia o pérdida al vencimiento."
+    }
+  },
+  "credit-risk-and-spreads": {
+    "answer": 150,
+    "en": {
+      "question": "A corporate bond yields 6.2% and a comparable government bond 4.7%. Spread in basis points?",
+      "why": "The gap is 1.5 percentage points. Each point contains 100 basis points."
+    },
+    "es": {
+      "question": "Un bono corporativo rinde un 6,2 % y uno público comparable un 4,7 %. ¿Diferencial en puntos básicos?",
+      "why": "La diferencia es de 1,5 puntos porcentuales. Cada punto equivale a 100 puntos básicos."
+    }
+  },
+  "the-yield-curve": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Two-year yield 4.5%, ten-year yield 3.8%. How would you label this segment of the curve?",
+      "choices": [
+        "Upward sloping",
+        "Inverted"
+      ],
+      "why": "Ten years minus two gives −0.7 percentage points. The longer maturity pays the lower yield."
+    },
+    "es": {
+      "question": "El bono a dos años rinde un 4,5 % y el de diez un 3,8 %. ¿Cómo es ese tramo de la curva?",
+      "choices": [
+        "Ascendente",
+        "Invertido"
+      ],
+      "why": "Diez años menos dos da −0,7 puntos porcentuales. El plazo largo ofrece menor rentabilidad."
+    }
+  },
+  "how-exchange-rates-work": {
+    "answer": 60,
+    "en": {
+      "question": "One euro buys 1.20 dollars. How many dollars do €50 buy before fees?",
+      "why": "Each euro buys $1.20. Multiply 50 by 1.20 to get $60."
+    },
+    "es": {
+      "question": "Un euro compra 1,20 dólares. ¿Cuántos dólares compras con 50 € antes de gastos?",
+      "why": "Cada euro compra 1,20 $. Multiplica 50 por 1,20 para obtener 60 $."
+    }
+  },
+  "a-strong-dollar-who-gains-and-loses": {
+    "answer": 100,
+    "en": {
+      "question": "A $100 bill used to cost 5 reais per dollar. It now costs 6 per dollar. How many extra reais are needed?",
+      "why": "The bill rises from R$500 to R$600 even though the dollar amount stayed fixed."
+    },
+    "es": {
+      "question": "Una factura de 100 $ costaba 5 reales por dólar y ahora cuesta 6. ¿Cuántos reales más hacen falta?",
+      "why": "La factura pasa de 500 a 600 reales aunque el importe en dólares no cambia."
+    }
+  },
+  "oil-why-the-cause-matters": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Oil rises while factories order more fuel and output is unchanged. Which explanation best fits those clues?",
+      "choices": [
+        "Stronger demand",
+        "A production cut"
+      ],
+      "why": "Orders rose while output held steady. A supply explanation would need separate evidence."
+    },
+    "es": {
+      "question": "Sube el petróleo mientras las fábricas piden más combustible y la producción sigue igual. ¿Qué encaja mejor?",
+      "choices": [
+        "Más demanda",
+        "Un recorte de producción"
+      ],
+      "why": "Los pedidos aumentaron y la producción se mantuvo. Para atribuirlo a la oferta harían falta otros datos."
+    }
+  },
+  "real-interest-rates": {
+    "answer": 2,
+    "en": {
+      "question": "Nominal yield is 5% and expected inflation is 3%. Approximate real yield in percent using subtraction?",
+      "why": "5 − 3 gives roughly 2%. Actual purchasing power depends on inflation that eventually occurs."
+    },
+    "es": {
+      "question": "El rendimiento nominal es del 5 % y la inflación esperada del 3 %. ¿Rendimiento real aproximado en porcentaje por resta?",
+      "why": "5 − 3 da aproximadamente un 2 %. El poder adquisitivo final depende de la inflación que se produzca."
+    }
+  },
+  "gold-and-real-rates": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Real yields rise and gold rises too. Is that combination possible?",
+      "choices": [
+        "No",
+        "Yes"
+      ],
+      "why": "Higher real yields can raise the cost of holding gold, while demand for safety can move the other way."
+    },
+    "es": {
+      "question": "Suben los rendimientos reales y también el oro. ¿Es posible?",
+      "choices": [
+        "No",
+        "Sí"
+      ],
+      "why": "Un mayor rendimiento real puede elevar el coste de oportunidad del oro, mientras la búsqueda de refugio puede actuar en sentido contrario."
+    }
+  },
+  "the-vix": {
+    "correctIndex": 1,
+    "en": {
+      "question": "The VIX jumps from 15 to 25. What do option prices suggest?",
+      "choices": [
+        "A certain 10% fall",
+        "Larger expected swings"
+      ],
+      "why": "The VIX reflects expected volatility over about 30 days. A ten-point change gives no direction for stocks."
+    },
+    "es": {
+      "question": "El VIX pasa de 15 a 25. ¿Qué sugieren los precios de las opciones?",
+      "choices": [
+        "Una caída segura del 10 %",
+        "Mayores oscilaciones esperadas"
+      ],
+      "why": "El VIX refleja volatilidad esperada a unos 30 días. Una variación de diez puntos no indica hacia dónde irá la bolsa."
+    }
+  },
+  "how-a-trade-settles": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A trade executes Friday with T+1 settlement. Monday is a market holiday. When does it settle if Tuesday is open?",
+      "choices": [
+        "Tuesday",
+        "Saturday"
+      ],
+      "why": "Count one business day after execution. The weekend and the holiday do not count."
+    },
+    "es": {
+      "question": "Una operación se ejecuta el viernes con liquidación T+1. El lunes es festivo bursátil. Si el martes abre, ¿cuándo se liquida?",
+      "choices": [
+        "Martes",
+        "Sábado"
+      ],
+      "why": "Cuenta un día hábil desde la ejecución. El fin de semana y el festivo no cuentan."
+    }
+  },
+  "reading-economic-data": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Last month 3.2%, forecast 2.8%, release 3.0%. Was the release above or below forecast?",
+      "choices": [
+        "Below",
+        "Above"
+      ],
+      "why": "The release fell from last month but exceeded the forecast by 0.2 percentage points."
+    },
+    "es": {
+      "question": "Mes anterior 3,2 %, previsión 2,8 %, dato publicado 3,0 %. ¿Quedó por encima o por debajo de la previsión?",
+      "choices": [
+        "Por debajo",
+        "Por encima"
+      ],
+      "why": "El dato cayó frente al mes anterior pero superó la previsión en 0,2 puntos porcentuales."
+    }
+  },
+  "shock-hotter-inflation": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Inflation surprises higher. Which observation supports the idea that traders now expect tighter policy?",
+      "choices": [
+        "Higher expected policy rates",
+        "More inflation headlines"
+      ],
+      "why": "A shift in expected rates tests the proposed link. Headlines alone only confirm interest in the release."
+    },
+    "es": {
+      "question": "La inflación supera lo previsto. ¿Qué dato respalda que el mercado espera una política más restrictiva?",
+      "choices": [
+        "Tipos oficiales esperados más altos",
+        "Más titulares sobre inflación"
+      ],
+      "why": "Un cambio en los tipos esperados permite comprobar el vínculo. Los titulares solo muestran interés en el dato."
+    }
+  },
+  "shock-oil-supply-disruption": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A pipeline closes. Which finding would weaken the claim that buyers face an immediate shortage?",
+      "choices": [
+        "Deliveries drop sharply",
+        "Spare routes replace all lost supply"
+      ],
+      "why": "Replacement deliveries can keep supply reaching buyers despite the closure."
+    },
+    "es": {
+      "question": "Cierra un oleoducto. ¿Qué debilitaría la hipótesis de una escasez inmediata?",
+      "choices": [
+        "Caen las entregas",
+        "Otras rutas cubren toda la oferta perdida"
+      ],
+      "why": "Las entregas por otras rutas pueden mantener el suministro pese al cierre."
+    }
+  },
+  "shock-credit-and-funding-squeeze": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A loan must be renewed tomorrow. Lenders refuse even at higher rates. What is scarce?",
+      "choices": [
+        "Trading volume",
+        "Funding"
+      ],
+      "why": "The borrower cannot replace maturing debt. A busy exchange would not supply that missing loan."
+    },
+    "es": {
+      "question": "Un préstamo vence mañana. Los prestamistas rechazan renovarlo incluso a tipos mayores. ¿Qué escasea?",
+      "choices": [
+        "Volumen negociado",
+        "Financiación"
+      ],
+      "why": "El prestatario no puede refinanciar la deuda que vence. Mucha actividad bursátil no le garantiza ese préstamo."
+    }
+  },
+  "which-liquidity": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A solvent fund cannot sell a bond without moving its price sharply. Which liquidity is weak?",
+      "choices": [
+        "Market liquidity",
+        "Central bank reserves"
+      ],
+      "why": "The problem is finding buyers near the quote. That observation alone tells us little about bank reserves."
+    },
+    "es": {
+      "question": "Un fondo solvente no puede vender un bono sin mover mucho su precio. ¿Qué liquidez falla?",
+      "choices": [
+        "Liquidez de mercado",
+        "Reservas del banco central"
+      ],
+      "why": "El problema es encontrar compradores cerca del precio. Ese dato por sí solo dice poco sobre las reservas bancarias."
+    }
+  },
+  "when-crypto-falls-on-its-own": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Crypto falls while stocks and the dollar barely move. What would you check first to test a crypto-specific shock?",
+      "choices": [
+        "Last year’s stock returns",
+        "Liquidations across crypto venues"
+      ],
+      "why": "Check whether forced selling clustered around the drop. Timing can support the explanation without proving the cause."
+    },
+    "es": {
+      "question": "Cae el mercado cripto y apenas se mueven la bolsa y el dólar. ¿Qué mirarías para comprobar una causa propia de cripto?",
+      "choices": [
+        "Rendimiento bursátil del año pasado",
+        "Liquidaciones en plataformas cripto"
+      ],
+      "why": "Comprueba si las ventas forzosas coincidieron con la caída. La coincidencia apoya la hipótesis sin demostrar la causa."
+    }
+  },
+  "six-questions-for-any-market-move": {
+    "correctIndex": 0,
+    "en": {
+      "question": "A headline blames a drop on a speech. Which finding most challenges that story?",
+      "choices": [
+        "The drop ended before the speech",
+        "The speech was widely shared"
+      ],
+      "why": "A timeline rules out a direct reaction to later words. Earlier expectations would need their own evidence."
+    },
+    "es": {
+      "question": "Un titular atribuye una caída a un discurso. ¿Qué dato cuestiona más esa versión?",
+      "choices": [
+        "La caída terminó antes del discurso",
+        "El discurso se difundió mucho"
+      ],
+      "why": "La cronología descarta una reacción directa a palabras posteriores. Las expectativas previas requerirían pruebas propias."
+    }
+  },
+  "five-truths-in-plain-words": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Two setups look identical. The first worked. What can you conclude about the second?",
+      "choices": [
+        "The outcome is uncertain",
+        "It must work too"
+      ],
+      "why": "A similar chart can have different participants and orders behind it. One outcome cannot settle the next."
+    },
+    "es": {
+      "question": "Dos situaciones parecen idénticas. La primera salió bien. ¿Qué sabes de la segunda?",
+      "choices": [
+        "El resultado es incierto",
+        "También saldrá bien"
+      ],
+      "why": "Tras gráficos parecidos puede haber participantes y órdenes diferentes. Un resultado no determina el siguiente."
+    }
+  },
+  "accept-the-risk-before-you-trade": {
+    "correctIndex": 1,
+    "en": {
+      "question": "In a simulation, a planned $20 loss feels unbearable. Which adjustment tests your comfort with less exposure?",
+      "choices": [
+        "Double the target",
+        "Halve the units"
+      ],
+      "why": "With the same exit, half the units reduce the planned loss to $10 before costs. A higher target leaves it at $20."
+    },
+    "es": {
+      "question": "En una simulación te resulta insoportable perder los 20 $ previstos. ¿Qué ajuste permite probar una exposición menor?",
+      "choices": [
+        "Duplicar el objetivo",
+        "Reducir las unidades a la mitad"
+      ],
+      "why": "Con la misma salida, la mitad de unidades reduce la pérdida prevista a 10 $ antes de gastos. Subir el objetivo la deja en 20 $."
+    }
+  },
+  "the-four-fears": {
+    "correctIndex": 0,
+    "en": {
+      "question": "You chase a move because everyone else seems to be profiting. Which fear fits best?",
+      "choices": [
+        "Missing out",
+        "Giving back a gain"
+      ],
+      "why": "You have no gain in this trade yet. The pressure comes from imagining what others are earning."
+    },
+    "es": {
+      "question": "Persigues una subida porque parece que todos los demás ganan. ¿Qué miedo encaja mejor?",
+      "choices": [
+        "Quedarte fuera",
+        "Devolver una ganancia"
+      ],
+      "why": "Aún no tienes ganancias en esta operación. La presión viene de imaginar lo que ganan otros."
+    }
+  },
+  "your-beliefs-about-the-market": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Your belief is “every breakout fails”. Which observation could disprove it?",
+      "choices": [
+        "Five more failed attempts",
+        "One sustained breakout"
+      ],
+      "why": "One counterexample challenges “every”. Define how long the move must hold before you start looking."
+    },
+    "es": {
+      "question": "Crees que todas las rupturas fallan. ¿Qué observación podría refutarlo?",
+      "choices": [
+        "Otros cinco intentos fallidos",
+        "Una ruptura sostenida"
+      ],
+      "why": "Un contraejemplo basta para cuestionar «todas». Define antes cuánto debe durar la ruptura."
+    }
+  },
+  "consistency-trade-the-series": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A rule was tested on 30 examples. You stop recording after two failures. What happens to the comparison?",
+      "choices": [
+        "Two failures settle it",
+        "The samples differ"
+      ],
+      "why": "Stopping because of the result changes which cases enter your sample. Use a fixed review window for the paper test."
+    },
+    "es": {
+      "question": "Una regla se probó en 30 casos. Dejas de registrar tras dos fallos. ¿Qué ocurre con la comparación?",
+      "choices": [
+        "Dos fallos bastan",
+        "Las muestras difieren"
+      ],
+      "why": "Parar por el resultado cambia qué casos entran en la muestra. Fija de antemano el periodo de la simulación."
+    }
+  },
+  "responsibility-and-practice": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Which weekly goal can you control in a practice session?",
+      "choices": [
+        "Log every decision",
+        "Finish in profit"
+      ],
+      "why": "You can complete the log even during a losing week. Profit also depends on what the market does."
+    },
+    "es": {
+      "question": "¿Qué objetivo semanal depende de ti en una simulación?",
+      "choices": [
+        "Anotar cada decisión",
+        "Acabar con ganancias"
+      ],
+      "why": "Puedes completar el registro incluso en una semana de pérdidas. El beneficio también depende del mercado."
+    }
+  },
+  "revenge-trading-and-tilt": {
+    "correctIndex": 0,
+    "en": {
+      "question": "After a loss you double the simulated size only to get even. What changed?",
+      "choices": [
+        "Your urge to recover",
+        "Evidence for the next idea"
+      ],
+      "why": "The previous loss changed your motivation. The next setup has gained no new evidence."
+    },
+    "es": {
+      "question": "Tras perder, duplicas el tamaño simulado solo para recuperar lo perdido. ¿Qué ha cambiado?",
+      "choices": [
+        "Tus ganas de recuperar",
+        "Las pruebas de la próxima idea"
+      ],
+      "why": "La pérdida anterior cambió tu motivación. No hay pruebas nuevas sobre la siguiente oportunidad."
+    }
+  },
+  "why-selling-is-harder-than-buying": {
+    "correctIndex": 0,
+    "en": {
+      "question": "You would reject a new entry today, yet keep an existing trade solely to get back to your purchase price. Which number anchors you?",
+      "choices": [
+        "The purchase price",
+        "Today’s volume"
+      ],
+      "why": "Your entry sets your personal break-even point. Other participants have different reference prices."
+    },
+    "es": {
+      "question": "Hoy rechazarías entrar pero mantienes la operación solo para recuperar lo pagado. ¿Qué cifra te sirve de ancla?",
+      "choices": [
+        "El precio de compra",
+        "El volumen de hoy"
+      ],
+      "why": "Tu entrada fija tu punto de equilibrio personal. Los demás participantes tienen otras referencias."
+    }
+  },
+  "handling-a-big-loss": {
+    "answer": 100,
+    "en": {
+      "question": "A simulated account loses half its value. How much must the remaining balance gain in percent to recover?",
+      "why": "From $50 back to $100 takes another $50, equal to the whole remaining balance. There is no deadline in that calculation."
+    },
+    "es": {
+      "question": "Una cuenta simulada pierde la mitad de su valor. ¿Qué porcentaje debe ganar el saldo restante para recuperarse?",
+      "why": "Pasar de 50 $ a 100 $ exige ganar otros 50 $, todo el saldo restante. El cálculo no impone un plazo."
+    }
+  },
+  "rebuilding-after-a-big-loss": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A practice plan requires ten sessions within limits before moving up. Seven comply, three break the limit and all ten are profitable. Advance?",
+      "choices": [
+        "Move up",
+        "Stay at this level"
+      ],
+      "why": "Only seven sessions meet the condition. Counting profit instead would reward the three breaches."
+    },
+    "es": {
+      "question": "El plan exige diez sesiones dentro de los límites antes de subir de nivel. Siete cumplen y tres los superan. Todas ganan. ¿Avanzas?",
+      "choices": [
+        "Subir de nivel",
+        "Seguir en el nivel"
+      ],
+      "why": "Solo siete sesiones cumplen la condición. Usar el beneficio como criterio premiaría las tres infracciones."
+    }
+  },
+  "overconfidence": {
+    "correctIndex": 0,
+    "en": {
+      "question": "Three lucky wins came from ignoring the plan. Which evidence would test whether your skill improved?",
+      "choices": [
+        "A longer log including losses",
+        "The best winning screenshot"
+      ],
+      "why": "A complete series lets you compare decisions with outcomes. A selected winner hides the misses."
+    },
+    "es": {
+      "question": "Ganaste tres veces por suerte saltándote el plan. ¿Qué dato ayudaría a evaluar si has mejorado?",
+      "choices": [
+        "Un registro más largo con pérdidas",
+        "La captura de la mejor ganancia"
+      ],
+      "why": "Una serie completa permite comparar decisiones y resultados. Elegir una ganadora oculta los fallos."
+    }
+  },
+  "doing-nothing": {
+    "correctIndex": 1,
+    "en": {
+      "question": "No setup met your rules all week. What belongs in a process review?",
+      "choices": [
+        "An invented entry to stay busy",
+        "Why each case failed the test"
+      ],
+      "why": "A recorded pass lets you audit the rules later. Adding an unqualified entry changes the test."
+    },
+    "es": {
+      "question": "Ninguna situación cumplió tus reglas en toda la semana. ¿Qué anotas al revisar el proceso?",
+      "choices": [
+        "Una entrada inventada para practicar",
+        "Por qué descartaste cada caso"
+      ],
+      "why": "Registrar por qué te abstienes permite revisar la regla. Añadir una entrada que no cumple cambia la prueba."
+    }
+  },
+  "your-information-diet": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Your feed agrees with your idea. Which search would help expose a blind spot?",
+      "choices": [
+        "More posts repeating it",
+        "Evidence against the idea"
+      ],
+      "why": "Look for a fact that would change your view. Repetition can make an unsupported claim feel familiar."
+    },
+    "es": {
+      "question": "Todas tus fuentes coinciden contigo. ¿Qué búsqueda ayudaría a detectar un punto ciego?",
+      "choices": [
+        "Más publicaciones a favor",
+        "Pruebas en contra"
+      ],
+      "why": "Busca un hecho que cambiaría tu opinión. La repetición puede hacer familiar una afirmación sin fundamento."
+    }
+  },
+  "daily-loss-limits": {
+    "answer": 0,
+    "en": {
+      "question": "A practice day has a $30 loss limit. Losses of $12 and $18 are already booked. How many dollars remain before the limit?",
+      "why": "The two losses add up to $30. Under this rule the session is over even if another setup appears."
+    },
+    "es": {
+      "question": "El límite diario simulado es de 30 $ de pérdida. Ya perdiste 12 $ y 18 $. ¿Cuántos dólares quedan hasta el límite?",
+      "why": "Las dos pérdidas suman 30 $. Según esta regla termina la sesión aunque aparezca otra oportunidad."
+    }
+  },
+  "routines": {
+    "correctIndex": 1,
+    "en": {
+      "question": "You often skip your opening checklist. Which change makes the omission easier to spot?",
+      "choices": [
+        "Reconstruct it at night",
+        "Timestamp it before practice"
+      ],
+      "why": "A missing timestamp is visible at the start. A later reconstruction mixes memory with the day’s result."
+    },
+    "es": {
+      "question": "Sueles saltarte la revisión inicial. ¿Qué cambio facilita detectar el olvido?",
+      "choices": [
+        "Reconstruirla por la noche",
+        "Anotar la hora antes de practicar"
+      ],
+      "why": "La falta de hora se ve al empezar. Reconstruirlo después mezcla la memoria con el resultado del día."
+    }
+  },
+  "process-over-outcome": {
+    "correctIndex": 1,
+    "en": {
+      "question": "Trade A followed the plan and lost. Trade B broke the plan and won. Which earns the higher process grade?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "why": "A followed the written rule. Record the outcome separately so a lucky win cannot erase a breach."
+    },
+    "es": {
+      "question": "La operación A siguió el plan y perdió. La B se saltó el plan y ganó. ¿Cuál merece mejor nota por el proceso?",
+      "choices": [
+        "B",
+        "A"
+      ],
+      "why": "A cumplió la regla escrita. Registra el resultado aparte para que una ganancia por suerte no borre una infracción."
+    }
+  },
+  "averages-ratios-and-r-multiples": {
+    "answer": 2.5,
+    "en": {
+      "question": "You defined one risk unit as $8. A simulated gain is $20. How many R is that?",
+      "why": "$20 ÷ $8 = 2.5R. The denominator is the risk you defined before the trade."
+    },
+    "es": {
+      "question": "Definiste una unidad de riesgo como 8 $. Una ganancia simulada es de 20 $. ¿Cuántas R son?",
+      "why": "20 $ ÷ 8 $ = 2,5R. El denominador es el riesgo que definiste antes de operar."
+    }
+  },
+  "compounding": {
+    "answer": 99,
+    "en": {
+      "question": "Start with $100. Gain 10% and then lose 10% of the new balance. How many dollars remain?",
+      "why": "The gain adds $10. The loss takes $11 from $110. The percentages apply to different amounts."
+    },
+    "es": {
+      "question": "Empiezas con 100 $. Ganas un 10 % y luego pierdes un 10 % del nuevo saldo. ¿Cuántos dólares quedan?",
+      "why": "La subida añade 10 $. La caída resta 11 $ de 110 $. Los porcentajes se aplican a importes distintos."
+    }
+  },
+  "the-arithmetic-of-one-trade": {
+    "answer": 9,
+    "en": {
+      "question": "Buy six units at $7 and sell at $9. Fees total $3. Net gain in dollars?",
+      "why": "Six units × $2 gives $12 gross. Deduct $3 once to get $9 net."
+    },
+    "es": {
+      "question": "Compras seis unidades a 7 $ y vendes a 9 $. Las comisiones suman 3 $. ¿Ganancia neta en dólares?",
+      "why": "Seis unidades × 2 $ dan 12 $ brutos. Resta 3 $ una vez para obtener 9 $ netos."
+    }
+  },
+  "reading-a-charts-scale": {
+    "correctIndex": 1,
+    "en": {
+      "question": "A chart shows 10 → 20 and 20 → 40 as equal vertical distances. Which scale fits?",
+      "choices": [
+        "Linear",
+        "Logarithmic"
+      ],
+      "why": "Both moves double the price. On a linear scale the second move would be twice as tall."
+    },
+    "es": {
+      "question": "Un gráfico muestra la misma distancia vertical de 10 a 20 que de 20 a 40. ¿Qué escala encaja?",
+      "choices": [
+        "Lineal",
+        "Logarítmica"
+      ],
+      "why": "Ambos tramos duplican el precio. En una escala lineal el segundo mediría el doble."
+    }
+  },
+  "probability-and-sample-size": {
+    "answer": 67,
+    "en": {
+      "question": "A sample has four wins in five attempts. Add one loss. What is the new win rate in percent, rounded to the nearest whole number?",
+      "why": "Four of six is about 67%, down from 80%. One more observation can shift a small sample sharply."
+    },
+    "es": {
+      "question": "Hay cuatro aciertos en cinco intentos. Añade un fallo. ¿Nuevo porcentaje de aciertos redondeado al entero más cercano?",
+      "why": "Cuatro de seis son cerca del 67 %, frente al 80 % anterior. Una sola observación puede cambiar mucho una muestra pequeña."
+    }
+  }
+}

@@ -7,7 +7,9 @@ date: 2026-11-19
 needs: what-a-price-is
 ---
 
-La mayoría de los principiantes piensa que lo difícil de operar es adivinar adónde irá un precio. Esta lección muestra por qué eso es solo la mitad de la historia, y por qué este módulo empieza por sobrevivir.
+Imagina que compras una acción por 100 dólares. Baja a 65 y la vendes. Dos meses después llega a 150. Acertaste el pronóstico. ¿Qué pasó con tu dinero?
+
+<div data-lab="recovery"></div>
 
 ## Un ejemplo sencillo
 

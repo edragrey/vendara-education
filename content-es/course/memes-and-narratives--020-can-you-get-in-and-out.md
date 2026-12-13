@@ -7,6 +7,10 @@ date: 2026-12-11
 needs: volume-and-liquidity
 ---
 
+Gastas 100 dólares en un token. El gráfico apenas se mueve. Si vendieras ahora, recuperarías 93,50 dólares antes de los costes de red. ¿De dónde sale la diferencia?
+
+<div data-lab="exit"></div>
+
 ## Empieza por la cotización de salida
 
 El último precio del gráfico pertenece a una operación que ya ocurrió. Para estimar cuánto recibirías al vender, consulta una cotización para la cantidad que tendrías. Una orden pequeña y una grande pueden obtener precios medios muy distintos. La capitalización de un token no te dice cuánto puedes vender en su pool.

@@ -1,15 +1,21 @@
 ---
-title: Qué mantiene a una stablecoin cerca de un dólar
+title: ¿Podrás vender por un dólar un token que vale un dólar?
 module: defi-in-practice
 order: 40
-summary: Sigue el respaldo, las garantías y el canje de una stablecoin y distingue su objetivo del precio al que puedes vender.
+summary: Distingue el precio objetivo de una moneda estable del precio que ofrece un comprador.
 date: 2026-12-11
-needs: defi-stablecoins-and-nfts, swap-pricing-and-execution
+needs: swap-pricing-and-execution
 ---
+
+Una **moneda estable** o stablecoin es un token que intenta mantener un valor de referencia. Si sigue al dólar, su objetivo o **paridad** es un dólar. Tienes 1.000 tokens y el único comprador disponible ofrece 0,94 dólares por cada uno. ¿Cuánto puedes obtener hoy?
+
+Puedes vender a un comprador o, si cumples los requisitos, pedir al emisor que cambie tus tokens por dólares. Esa segunda vía se llama **reembolso**. Puede haber restricciones sobre quién puede solicitarlo, las cantidades y el plazo.
+
+<div data-lab="peg"></div>
 
 ## Identifica el mecanismo
 
-Una moneda estable ligada al dólar aspira a cotizar cerca de 1 $. Para entender qué la sostiene, pregunta qué ocurriría si muchos titulares quisieran salir a la vez.
+¿Qué ocurriría si muchas personas quisieran vender a la vez?
 
 | Diseño | Qué puede sostener el precio | Qué investigar |
 |---|---|---|
@@ -30,7 +36,7 @@ Depositas 1.000 unidades de una moneda ficticia en una plataforma de préstamos.
 <details>
 <summary>Ver el cálculo</summary>
 
-El interés es de unas 4,93 unidades. Las 1.004,93 unidades valen **unos 944,63 $**. La tasa te dice cuántas unidades adicionales ganas. El precio de salida fija lo que valen en dólares.
+El interés es de unas 4,93 unidades. Las 1.004,932 unidades valen **unos 944,64 $**. La tasa te dice cuántas unidades adicionales ganas. El precio de salida fija lo que valen en dólares.
 
 </details>
 

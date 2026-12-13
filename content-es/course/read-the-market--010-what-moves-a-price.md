@@ -8,11 +8,13 @@ section: The chart
 needs: what-a-price-is
 ---
 
-En Cómo funcionan los mercados viste la mecánica: un precio se mueve cuando un bando agota las órdenes que esperan en el otro. Esta lección plantea la siguiente pregunta: **¿por qué** un bando tiene de repente más prisa?
+Una persona quiere cuatro acciones. Dos vendedores ofrecen una cada uno a 10 dólares. Otro ofrece dos a 11. La persona quiere las cuatro ya y acepta esos precios.
 
-## La respuesta corta
+<div data-lab="book"></div>
 
-Más gente que quiere comprar que vender, al precio actual, lo empuja al alza. Más gente que quiere vender que comprar lo empuja a la baja. Todo lo demás en esta página es solo una razón que cambia ese equilibrio.
+## Por qué cambió el último precio
+
+Bastó una persona para que la última operación pasara de 10 a 11 dólares. Lo decisivo fue cuántas acciones había a cada precio y qué precios aceptó pagar. En cada operación hay comprador y vendedor. Contar personas deja fuera el tamaño de las órdenes.
 
 ## Las fuerzas principales
 

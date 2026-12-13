@@ -1,11 +1,17 @@
 ---
-title: Where DeFi yield comes from
+title: How much of the advertised return do you keep?
 module: defi-in-practice
 order: 60
-summary: Break a headline yield into borrower interest, trading fees and incentives, then estimate what remains after costs.
+summary: Translate an annual rate into 30 days of income, then subtract the costs of getting in and out.
 date: 2026-12-11
 needs: lending-rates-and-liquidation, liquidity-pools-and-impermanent-loss
 ---
+
+A screen offers 4% a year plus reward tokens. Would that cover $8.50 of costs in a month? Start with the dollars you could actually take home. Then check who pays them.
+
+In this simulation the starting $2,000 keeps its value. Simple interest for 30 days is $2,000 × 0.04 × 30 ÷ 365, about $6.58. The reward is paid in a separate token. Change what you can sell that reward for.
+
+<div data-lab="yield"></div>
 
 ## Ask who pays
 

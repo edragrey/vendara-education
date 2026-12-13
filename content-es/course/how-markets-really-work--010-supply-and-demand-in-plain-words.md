@@ -7,7 +7,9 @@ date: 2026-11-26
 needs: what-a-price-is
 ---
 
-Todo precio que ves, sea de una moneda, una acción o un café, nace del mismo tira y afloja. Cuando lo ves, muchas noticias del mercado empiezan a tener sentido.
+A una cafetería le quedan diez bocadillos. Al precio actual, doce clientes quieren uno cada uno. ¿Qué sabes de la demanda antes de que el dueño decida qué hacer?
+
+<div data-lab="supply"></div>
 
 ## Primero, dos palabras
 

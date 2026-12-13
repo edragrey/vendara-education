@@ -7,7 +7,9 @@ date: 2026-11-21
 needs: what-trading-actually-is
 ---
 
-Antes de los gráficos y las órdenes, una pregunta sencilla: ¿qué es un mercado y qué se está operando realmente?
+Pagarías 9 dólares por un libro de segunda mano. Quien lo vende pide 10. Ya os habéis encontrado. ¿Se ha cerrado la compra?
+
+<div data-lab="match"></div>
 
 ## Un mercado es un lugar de encuentro
 

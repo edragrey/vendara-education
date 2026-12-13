@@ -1,46 +1,65 @@
 ---
-title: What your wallet is actually authorising
+title: What is DeFi? Try your first swap
 module: defi-in-practice
 order: 10
-summary: Follow a DeFi transaction from the website to the blockchain and read the permissions it can leave behind.
+summary: Use a simulated wallet to swap two tokens. Find out who supplies them and what the first click allows.
 date: 2026-12-11
-needs: defi-stablecoins-and-nfts
 ---
 
-## Follow the three layers
+## Who gives you the other token?
 
-A DeFi app has a website, a wallet and one or more smart contracts. The website builds a request. The wallet shows what you are being asked to sign. The chain records a transaction when it is submitted and confirmed. An app can be hard to reach while its contracts still exist. A familiar-looking interface can also generate a request for a different contract.
+A **token** is a digital unit you can hold or transfer. Imagine you have 100 units of token A. You want to trade 20 of them for token B. On a centralised exchange, a company keeps track of your account and matches orders. What if you could make that exchange through software that anyone can inspect?
 
-A wallet controls keys. Your token balance lives on the chain. A signed transaction can transfer tokens, change a permission or call a contract. A message signature can also carry authority later. An ERC-2612 permit, for example, can authorise an ERC-20 allowance even though the wallet initially asks you to sign a message.
+**DeFi** is short for **decentralised finance**. People use programs on a shared network to do things like exchange tokens, lend or borrow. A **blockchain** is the shared record of balances and transactions. A **smart contract** is a program on that network that follows rules written in code.
 
-## Allowance is a separate decision
+For this trade, other people have put both kinds of token into a shared supply called a **pool**. You send one kind in and get the other kind out. This exchange is called a **swap**. The contract calculates how many tokens the pool will give you. You rely on that code to work correctly. A bug or a malicious instruction can still cost you money.
 
-On Ethereum and other EVM chains, an ERC-20 approval lets a named spender transfer up to an allowance for a specific token. The spender is an address, often a contract. Approving and swapping are different actions. An allowance can survive the swap, and disconnecting the website leaves the on-chain permission in place. Revoking an allowance can prevent future transfers under that allowance. A transfer that already settled is a separate matter.
+## The first click
 
-Read the chain, token address, spender, amount, and any deadline. Compare the request with the protocol's documented deployment for that network. The same ticker can refer to different contracts. A limited allowance caps what this permission can spend. It still matters who receives it and whether additional signatures grant different permissions.
+The website shows a quote of 10 B for 20 A. Your **wallet** is the tool you use to sign instructions with your private key. Your balances are recorded on the network. Imagine the wallet asks how many A the swap contract may spend.
 
-## Try it
+In this simulation the contract is known, the quote stays fixed and we ignore fees. The two tokens are fictional. You can repeat the exercise with a different spending limit.
 
-You want to swap 80 units of fictional USD-A. A wallet shows an unlimited approval of USD-A for a contract you cannot match to the app's documentation. The network is correct. Name three facts you still need before judging the request.
+<div data-lab="wallet"></div>
+
+## What did you agree to?
+
+An **approval** gives a particular address permission to spend a particular token up to a limit. A **swap** actually exchanges the tokens. In this example, granting permission alone leaves your 100 A untouched.
+
+After the swap you have **80 A and 10 B**. A limit of 20 A leaves no unused permission. A limit of 100 A leaves permission for another 80 A. Both choices produce exactly the same balances. Closing the website leaves any remaining permission in place.
+
+## When would you stop?
+
+Suppose you expect to exchange 20 A. The request names an address you cannot verify and asks for unlimited access. What would you check before doing anything else?
 
 <details>
-<summary>Compare your answer</summary>
+<summary>Compare your reasoning</summary>
 
-You need the exact token contract, a verified spender address, and a reason the scope exceeds the 80 units in the planned swap. A correct network confirms only one part of the request. In this exercise the request stays unsigned while the discrepancy is unresolved.
+Leave it unsigned. Check the network, the token's contract address and the address allowed to spend it against the project's official documentation. A familiar symbol or logo can appear on a different token. Even a small limit gives the wrong address some authority.
+
+</details>
+
+<details>
+<summary>Optional detail for Ethereum wallets</summary>
+
+Many tokens on Ethereum follow rules called ERC-20. The remaining spending limit is called an allowance. Some tokens support a signed message called a permit (ERC-2612). Someone else can submit that signature later to set an allowance. Read message requests as carefully as transaction requests, including any deadline. Revoking an active allowance can stop future spending under it. It cannot undo a completed transfer.
 
 </details>
 
 ## Check yourself
 
 <details>
-<summary>You close the browser after a swap. What happens to the remaining allowance?</summary>
+<summary>You approve 50 A, swap 20 A and disconnect. Under these rules, how much permission remains?</summary>
 
-Closing the browser does not change the allowance stored on the chain. Read the current permission for that token, spender and network.
+30 A. Subtract the 20 A spent from the limit of 50 A. Your balance, if you started with 100 A, is 80 A. Balance and permission answer different questions.
 
 </details>
 
+Next, change the size of your swap and see why doubling what you send can give you less than twice as much back.
+
 ## Sources
 
+- [Ethereum introduction to DeFi](https://ethereum.org/en/defi/)
 - [Ethereum ERC-20 token standard](https://eips.ethereum.org/EIPS/eip-20)
 - [Ethereum ERC-2612 signed approvals](https://eips.ethereum.org/EIPS/eip-2612)
 - [Ethereum guide to reviewing and revoking token access](https://ethereum.org/guides/how-to-revoke-token-access/)

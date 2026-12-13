@@ -1,19 +1,21 @@
 ---
-title: Qué tienes al aportar liquidez
+title: ¿Y si tú aportaras los tokens?
 module: defi-in-practice
 order: 30
-summary: Calcula el resultado de una posición, compáralo con mantener los tokens y entiende qué pasa al salir del rango.
+summary: Compara lo que podrías retirar del pool con lo que tendrías si hubieras guardado los dos tokens.
 date: 2026-12-11
 needs: swap-pricing-and-execution
 ---
 
-## La piscina cambia lo que tienes
+En la lección anterior sacaste tokens de un pool. Ahora imagina que tú has aportado parte de esos tokens. Eres **proveedor de liquidez** (LP). Puedes cobrar una parte de las comisiones de quienes hacen intercambios. ¿Qué te devolverá el pool?
 
-Un proveedor de liquidez, o LP, aporta inventario a una piscina. Cuando los traders compran el activo que sube, la piscina se queda con menos unidades de ese activo. Por eso puedes retirar cantidades distintas de las que aportaste. Las comisiones pueden compensarte por ese cambio en el inventario. Lo que cobras depende de la actividad, de las reglas de la piscina y de tu parte de la liquidez activa.
+Aportas 1 ETH (la moneda de Ethereum) que vale 2.000 dólares y 2.000 USD-A de un dólar cada uno. Cuando la gente compra ETH al pool, tu parte contiene menos ETH y más USD-A. Compárala con guardar ambos activos en la cartera. Usamos la misma regla que antes y dejamos las comisiones para después.
+
+<div data-lab="pool"></div>
 
 ## Compara con mantener los tokens
 
-La posición ficticia comienza con **1 ETH y 2.000 USD-A**, cada lado valorado en 2.000 $. Supón una piscina de producto constante de rango completo, sin comisiones, con USD-A a 1 $ y un precio que sigue al mercado. ETH sube a 3.000 $.
+La posición ficticia comienza con **1 ETH y 2.000 USD-A**, cada lado valorado en 2.000 $. Supón un pool de producto constante de rango completo, sin comisiones, con USD-A a 1 $ y un precio que sigue al mercado. ETH sube a 3.000 $.
 
 - El producto inicial de las reservas de tu parte proporcional es 2.000.
 - Con el nuevo precio, la cantidad de USD-A es 3.000 veces la de ETH. Al resolver las dos relaciones quedan **0,8165 ETH y unos 2.449,49 USD-A**.

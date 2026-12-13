@@ -1,13 +1,15 @@
 ---
-title: Por qué un sistema escrito vence a la intuición
+title: ¿Podría otra persona seguir tu plan de trading?
 module: build-a-system
 order: 10
-summary: Qué es realmente un sistema de trading, por qué escribirlo importa más que lo ingenioso que sea y por qué es la única forma de aprender de tus propias operaciones.
+summary: Convierte una intención imprecisa en una regla que puedas comprobar después de practicar.
 date: 2026-11-21
 needs: win-rate-and-expectancy
 ---
 
-Te damos la bienvenida al tercer módulo. Ya sabes proteger tu dinero (Survive first) y leer lo que hace un mercado (Leer el mercado). Este módulo junta ambas cosas en un **sistema**: un conjunto de reglas que escribes antes de operar.
+Dejas una nota que dice «compra si el precio parece fuerte». Dos personas la leen y toman decisiones opuestas. ¿Qué cambiarías para que pudieran poner a prueba la misma idea?
+
+<div data-lab="plan"></div>
 
 ## Una palabra primero
 

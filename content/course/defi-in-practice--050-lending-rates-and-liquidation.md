@@ -1,17 +1,30 @@
 ---
-title: Lending rates, collateral and liquidation
+title: What happens when the asset backing a loan falls?
 module: defi-in-practice
 order: 50
-summary: Connect lending rates to borrowing demand and calculate how falling collateral or rising debt changes liquidation risk.
+summary: Follow one borrower and one lender. Find the price at which the borrower could lose some of their deposit.
 date: 2026-12-11
 needs: stablecoin-pegs-and-redemption
 ---
 
+One person supplies tokens and earns interest. Someone else borrows those tokens and pays the interest. Why would anyone lend to a stranger? In many DeFi markets the borrower first locks up an asset worth more than the loan. That asset is **collateral**.
+
+Suppose you lock up 2 ETH worth $2,000 each and borrow $2,500. The debt stays fixed in this exercise. If 80% of the collateral value drops below your debt, someone can repay part of the loan in exchange for collateral. This is called **liquidation**. The 80% is a rule of this example.
+
+<div data-lab="loan"></div>
+
 ## Where lending interest comes from
+
+The more tokens are already on loan, the fewer are available to withdraw right away. If borrowers have taken 8 out of 10 tokens, 80% of the supply is in use. Lenders call that **utilisation**.
+
+<details>
+<summary>Optional calculation for the lender’s rate</summary>
 
 A lending market pools supply and can lend a portion to borrowers. Utilisation measures how much of that supply is borrowed. In a simplified market that has lent $2 million of $2.5 million in supply, utilisation is **80%**. That leaves $500,000 unborrowed in this snapshot. Available withdrawals can change with borrowing, repayments and other withdrawals.
 
 Variable rates typically rise as borrowing uses more of the pool. Rate models can rise more steeply beyond a target utilisation. In a simplified pool with a 10% borrow rate, 80% utilisation, and 10% of interest retained by the protocol, suppliers would earn approximately **10% × 80% × 90% = 7.2% annualised** before incentives. Every input can change after you enter.
+
+</details>
 
 ## Read two settings before borrowing
 

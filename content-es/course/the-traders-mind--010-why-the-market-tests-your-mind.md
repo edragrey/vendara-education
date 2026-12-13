@@ -2,24 +2,22 @@
 title: "Por qué el mercado pone a prueba tu mente"
 module: the-traders-mind
 order: 10
-summary: El mercado no te da reglas. Esa libertad es lo difícil, y es la razón por la que operar tiene tanto que ver contigo como con los gráficos.
+summary: Distingue el movimiento del precio de las ganas de recuperar una pérdida.
 date: 2026-11-22
 section: Understand yourself
 ---
 
-La mayoría de los principiantes piensa que operar es un problema de conocimiento: aprende suficientes patrones y el dinero llegará. Mucha gente sabe mucho y aun así opera mal. La pieza que falta suele ser **cómo responden a lo que ocurre**.
+Cierras una operación de práctica con pérdidas. Un minuto después el precio rebota. Sientes el impulso de volver a entrar. ¿Qué ha cambiado en el mercado y qué ha cambiado en ti?
 
-## Casi sin reglas
+<div data-lab="mind"></div>
 
-En la mayoría de los trabajos, otra persona pone la estructura. Tus horarios, tus tareas, tus límites. Un mercado no. Nada te impide comprar más, mantener una perdedora o entrar tarde. Los únicos límites son los que **tú** construyes.
+## Lo que puedes controlar
 
-Esa libertad es emocionante, y también es el riesgo. Si no aportas tú la estructura, la aporta tu estado de ánimo.
-
-## El mercado no te hace daño, tu reacción sí
+Una pérdida puede doler aunque hayas seguido tu plan. Una pausa te permite separar los hechos de la decisión que sientes el impulso de tomar. Escribe una frase sobre lo que pasó y otra sobre lo que te apetece hacer. Después revisa tu regla.
 
 > **Ejemplo hipotético.** El precio cae un 3 % justo después de comprar. El mercado no hizo nada personal. Se movió. El dolor viene de lo que te cuentas a continuación: «me equivoco», «lo voy a perder todo», «tengo que arreglarlo ya». Esos pensamientos te empujan a cerrar pronto, añadir más o mover el stop.
 
-El movimiento es solo información. La reacción es la parte que controlas.
+¿Cuál de esos pensamientos podrías contrastar con tu plan escrito?
 
 ```viz
 {

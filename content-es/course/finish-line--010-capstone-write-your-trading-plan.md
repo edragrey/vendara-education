@@ -7,6 +7,10 @@ date: 2026-11-27
 needs: a-plan-for-taking-profits, diversification-and-correlation
 ---
 
+Antes de escribir tu plan, busca una contradicción en un ejemplo. ¿Qué pasaría si dos de tus propias reglas dijeran cosas distintas?
+
+<div data-lab="cap"></div>
+
 Ya has aprendido las piezas. Ahora reúnelas en **una página que de verdad puedas seguir**. Es tu proyecto final. Nadie lo califica. Su función es que decidas cosas con calma ahora, para no tener que decidirlas con pánico más adelante.
 
 Escribe tus respuestas en una nota del móvil o en papel. Usa números inventados mientras practicas. Mantén el plan corto: si necesita tres páginas, es demasiado complicado.

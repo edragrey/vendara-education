@@ -13,7 +13,7 @@ Una **orden** es tu instrucción al mercado. El tipo de orden decide cómo y cu�
 
 Comprar o vender **ahora** al mejor precio disponible.
 
-- Se ejecuta de inmediato.
+- Busca ejecutarse de inmediato al mejor precio disponible. El precio final puede variar.
 - Pagas el diferencial y puedes obtener un peor precio en una orden grande (deslizamiento).
 - Úsala cuando entrar o salir importa más que unos céntimos.
 
@@ -21,11 +21,11 @@ Comprar o vender **ahora** al mejor precio disponible.
 
 Comprar o vender **solo a tu precio o mejor**.
 
-- Una limitada de compra está por debajo del precio actual. Una de venta, por encima.
-- Controlas el precio, pero **puede que nunca se ejecute** si el mercado no llega a él.
-- A menudo es más barata en comisiones, porque añades al libro de órdenes en lugar de tomar de él.
+- La compra fija el máximo que pagas. La venta fija el mínimo que aceptas.
+- Si ya hay ofertas compatibles, puede ejecutarse enseguida. Si queda en espera, **puede que nunca se ejecute**.
+- Las comisiones dependen de la plataforma y de si tu orden añade o consume liquidez.
 
-> **Ejemplo hipotético.** Una moneda cotiza a 100 $. Colocas una limitada de compra a 98 $. Si baja a 98 $, compras. Si nunca baja, no compras, y no se pierde nada.
+> **Ejemplo hipotético.** Una moneda cotiza a 100 $. Colocas una limitada de compra a 98 $. Solo puedes comprar a 98 $ o menos. Aunque el precio toque 98 $, otras órdenes podrían ir delante de la tuya.
 
 ## Orden stop
 

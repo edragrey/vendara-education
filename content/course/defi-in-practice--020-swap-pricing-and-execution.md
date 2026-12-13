@@ -1,17 +1,34 @@
 ---
-title: From a swap quote to the actual fill
+title: Why does a bigger swap cost more per token?
 module: defi-in-practice
 order: 20
-summary: Use pool reserves to price a swap and distinguish price impact, slippage and transaction costs.
+summary: Change the order size and compare the starting price with what you actually pay.
 date: 2026-12-11
 needs: wallets-approvals-and-signatures
 ---
 
-## The pool is the other side of the swap
+## Why does the price change with the amount?
 
-A decentralised exchange can use an automated market maker, or AMM. A pool holds reserves of two tokens. A classic constant-product pool prices a swap by keeping the product of the reserves constant before fees. Other designs use different curves or liquidity ranges. The curve and the liquidity available at the prices you trade both matter.
+Suppose a pool has 100 tokens A and 10,000 tokens USD-A. In this fictional example one USD-A is worth $1. The starting price is $100 per A. You have $1,000. Would you get exactly 10 A?
 
-Consider a frictionless pool with 100 A and 10,000 USD-A. Its starting spot price is 100 USD-A per A. The reserve product is 1,000,000. Add 1,000 USD-A, so the stablecoin reserve is 11,000. Divide 1,000,000 by 11,000 to get about 90.91 A left in the pool. You receive **9.09 A**. Your average execution price is about **110 USD-A per A**. The 100 spot price described the next tiny trade at the starting balances.
+As you take A out, fewer are left for the next part of your order. In this pool each additional A costs a little more. Try a small trade and a large one with the same starting balances. The model leaves out fees.
+
+<div data-lab="swap"></div>
+
+## Where the quote comes from
+
+The **quote** is the amount you expect to receive. The program that sets the price is called an automated market maker, or AMM. This one keeps the two balances multiplied together constant. Other pools use different rules.
+
+<details>
+<summary>Follow the $1,000 swap one calculation at a time</summary>
+
+1. Multiply the starting balances. 100 × 10,000 gives 1,000,000.
+2. Add your 1,000 USD-A. The pool now has 11,000 USD-A.
+3. Divide 1,000,000 by 11,000. About 90.91 A must stay in the pool.
+4. Subtract that from the original 100 A. You get about 9.09 A.
+5. Divide your $1,000 by the amount received. The average price is $110 per A.
+
+</details>
 
 ## Read four numbers
 

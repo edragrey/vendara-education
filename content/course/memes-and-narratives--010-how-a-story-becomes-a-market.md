@@ -7,6 +7,10 @@ date: 2026-12-11
 needs: narratives-and-hype-cycles, volume-and-liquidity
 ---
 
+You open your feed and see 50 posts claiming that a new app will use a particular token. The price has doubled. Before you look at another chart, open the links in those posts. Where did the claim come from?
+
+<div data-lab="sources"></div>
+
 ## Start with the story
 
 A narrative is a shared explanation for why several assets deserve attention at the same time. A memecoin can trade mainly on a joke, identity or community. A token associated with a working product can trade on a narrative too. Product activity and demand for its token are separate things to investigate.

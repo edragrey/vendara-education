@@ -7,7 +7,9 @@ date: 2026-11-26
 needs: what-a-price-is
 ---
 
-Every price you see, whether a coin, a share or a coffee, comes from the same simple tug of war. Once you see it, a lot of market news starts to make sense.
+At the current price, a café has ten sandwiches left. Twelve customers each want one. What can you tell about demand at this price before the owner decides what to do?
+
+<div data-lab="supply"></div>
 
 ## Two words first
 

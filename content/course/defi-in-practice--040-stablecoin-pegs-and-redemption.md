@@ -1,15 +1,21 @@
 ---
-title: What keeps a stablecoin near one dollar?
+title: Can you sell a one-dollar token for a dollar?
 module: defi-in-practice
 order: 40
-summary: Trace reserves, collateral, redemption and the difference between a stated peg and an executable exit.
+summary: Separate a stablecoin’s target price from what a buyer will actually pay.
 date: 2026-12-11
-needs: defi-stablecoins-and-nfts, swap-pricing-and-execution
+needs: swap-pricing-and-execution
 ---
+
+A **stablecoin** is a token designed to track a reference value. For a dollar stablecoin the target, or **peg**, is $1. Imagine you hold 1,000 tokens. The only buyer available offers $0.94 each. How much can you get today?
+
+Selling to a buyer and asking the issuer to exchange tokens for dollars are different ways out. The second is called **redemption**. There may be conditions on who can do it, for how much and how quickly.
+
+<div data-lab="peg"></div>
 
 ## Look for the mechanism
 
-A dollar stablecoin aims to trade near $1. To understand what supports it, ask what happens if holders all want to exit at once.
+What would happen if many holders wanted to leave at once?
 
 | Design | What may support the peg | What to look up |
 |---|---|---|
@@ -30,7 +36,7 @@ A fictional stablecoin lending deposit of 1,000 units earns 6% annual simple int
 <details>
 <summary>See the calculation</summary>
 
-Interest is about 4.93 units. The 1,004.93 units are worth **about $944.63**. The rate describes extra units of the token. The exit price determines their dollar value.
+Interest is about 4.93 units. The 1,004.932 units are worth **about $944.64**. The rate describes extra units of the token. The exit price determines their dollar value.
 
 </details>
 

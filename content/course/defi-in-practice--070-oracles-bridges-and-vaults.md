@@ -1,13 +1,19 @@
 ---
-title: Follow the dependencies behind a DeFi position
+title: The app shows $1,000. Can you withdraw it?
 module: defi-in-practice
 order: 70
-summary: Map the separate failure modes of a token, bridge, oracle, lending market and vault.
+summary: Trace a withdrawal from the balance on your screen to a price someone will pay.
 date: 2026-12-11
 needs: where-defi-yield-comes-from, lending-rates-and-liquidation
 ---
 
-## Composition creates a chain of dependencies
+A **vault** is a program that puts deposits to work using a strategy. You might receive a receipt for your share. To get cash out, you first need to exchange that receipt for the underlying tokens. Then you need a way to sell them.
+
+A **bridge** lets value move between networks. An **oracle** supplies information such as a price to a contract. Imagine the bridge is paused, the oracle reports $1, and a local buyer offers $0.92. Which parts of the route still work?
+
+<div data-lab="route"></div>
+
+## Follow the withdrawal one step at a time
 
 A protocol can use another protocol as a building block. A vault might deposit a bridged stablecoin into a lending market and hold a receipt that represents its claim. You see one balance, but each layer answers a different question.
 

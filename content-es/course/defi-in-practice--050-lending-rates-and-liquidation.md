@@ -1,17 +1,30 @@
 ---
-title: Tipos de interés, garantías y liquidación
+title: ¿Qué pasa si baja el valor de la garantía de un préstamo?
 module: defi-in-practice
 order: 50
-summary: Relaciona los tipos de interés con la demanda y calcula cómo una caída de la garantía o un aumento de la deuda cambia el riesgo de liquidación.
+summary: Sigue a quien presta y a quien pide prestado. Calcula a qué precio podrían vender parte de la garantía.
 date: 2026-12-11
 needs: stablecoin-pegs-and-redemption
 ---
 
+Una persona aporta tokens y cobra intereses. Otra los pide prestados y paga esos intereses. ¿Por qué prestar a alguien que no conoces? En muchos mercados DeFi, quien pide prestado primero bloquea un activo que vale más que el préstamo. Ese activo es la **garantía**.
+
+Imagina que bloqueas 2 ETH de 2.000 dólares cada uno y pides prestados 2.500 dólares. En este ejercicio la deuda se mantiene fija. Si el 80 % del valor de la garantía queda por debajo de la deuda, alguien puede saldar parte del préstamo a cambio de parte de tu garantía. Esto se llama **liquidación**. El 80 % es una regla del ejemplo.
+
+<div data-lab="loan"></div>
+
 ## De dónde sale el interés de un préstamo
+
+Cuantos más tokens se hayan prestado, menos quedarán para retirarlos de inmediato. Si se han prestado 8 de cada 10, el 80 % está en uso. A ese porcentaje se le llama **utilización**.
+
+<details>
+<summary>Cálculo opcional del interés que cobra quien presta</summary>
 
 Un mercado de préstamos reúne los fondos aportados y presta una parte. La **utilización** mide qué proporción está prestada. Si se han prestado 2 de los 2,5 millones de dólares aportados, la utilización es del **80 %**. Quedan 500.000 dólares sin prestar en ese momento. Lo que se puede retirar cambia con los nuevos préstamos, las devoluciones y las retiradas.
 
 Los tipos variables suelen subir cuando se presta una parte mayor de los fondos. El tipo puede aumentar con más rapidez a partir de cierto nivel de utilización. Si el tipo para prestatarios es del 10 %, la utilización es del 80 % y el protocolo se queda con el 10 % de los intereses, quienes aportan fondos ganarían alrededor del **10 % × 80 % × 90 % = 7,2 % anualizado**, antes de incentivos. Cada factor puede cambiar durante la operación.
+
+</details>
 
 ## Dos límites que debes saber leer
 
@@ -30,7 +43,7 @@ El límite queda en 2.550 ÷ 1,60, es decir, **1.593,75 dólares por ETH**. Se h
 
 </details>
 
-## Comprueba lo aprendido
+## Compruébalo tú
 
 <details>
 <summary>¿Qué ocurre si el token prestado sube de precio en dólares?</summary>

@@ -12,6 +12,7 @@ import { concepts } from "./lib/concepts.js";
 import { CONCEPT_COPY } from "./src/concept-copy.js";
 import { LEARN } from "./src/learn-copy.js";
 import { renderVisuals } from "./lib/visuals.js";
+import { addExperiment } from "./lib/lesson-experiments.js";
 import { renderPractice } from "./lib/practice.js";
 const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
@@ -84,20 +85,59 @@ const logo = `<img class="logo logo-l vh-logo vh-logo-l" src="/vendara-logo.png"
 const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 // Pages of the private Desk (served at /desk/). Keep in step with DESK_PAGES in crypto-command-center/src/routes/__root.tsx.
-const DESK_PAGES = [["/desk/", "Today"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
+const terminalPaths = {
+  "Home": "M3 10 12 3l9 7v10H15v-7H9v7H3Z",
+  "Courses": "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  "Briefings": "M4 19V5h13v14a2 2 0 0 0 4 0V9h-4M6 21h13M4 19q0 2 2 2M7 9h7m-7 4h7m-7 4h4",
+  "Articles": "M5 3h9l5 5v13H5zM14 3v6h5M8 12h8M8 16h6",
+  "Desk": "M3 4v16h18M6 15l5-6 4 3 6-8",
+  "Overview": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  "Trades": "M3 7h17l-4-4M21 17H4l4 4",
+  "Discover": "M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M16 8l-2.5 5.5L8 16l5.5-2.5z",
+  "Watchlist": "M12 3l3 6 6.5 1-4.8 4.6 1.2 6.4-5.9-3.1L6.1 21l1.2-6.4L2.5 10 9 9Z",
+  "Settings": "M3 6h3m4 0h11M3 18h11m4 0h3M8 3v6M16 15v6M3 12h8m4 0h6M13 9v6",
+  "Today": "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15l2 2 4-4",
+  "Glossary": "M4 4h16v16H4zM8 4v16M12 8h5m-5 4h4",
+  "Explain": "M3 3h18v14H9l-6 4zM7 8h10M7 12h6",
+  "About": "M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v6m0-10v.3",
+  "Rotations": "M3 11a9 9 0 0 1 15-6l2 2m0-5v5h-5M21 13a9 9 0 0 1-15 6l-2-2m0 5v-5h5",
+  "Learn": "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  "Markets": "M3 4v16h18M6 15l5-6 4 3 6-8"
+};
+const navGlyph = name => `<svg class="vt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${terminalPaths[name]}"/></svg>`;
+const navNames = {
+  "/": "Home",
+  "/course/": "Courses",
+  "/briefings/": "Briefings",
+  "/articles/": "Articles",
+  "/desk/": "Desk",
+  "/learn/": "Today",
+  "/explain/": "Explain",
+  "/glossary/": "Glossary",
+  "/about/": "About"
+};
+const DESK_PAGES = [["/desk/", "Overview"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
 const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about], ...(OWNER_GATE ? [["/desk/", "Desk"]] : [])];
+const sidebarGroups = [["/learn/"], ["/explain/", "/glossary/", "/about/"]];
+const sidebarPaths = new Set(sidebarGroups.flat());
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
 
 function page(urlPath, title, content, { description = siteDesc(), wide = false } = {}) {
+  const section = urlPath === "/account/" ? "Settings" : navNames[urlPath];
   const fullTitle = title ? `${title} · ${cfg.name}` : `${cfg.name}: ${tagline()}`;
-  const links = nav().filter(([href]) => !["/learn/", "/explain/", "/glossary/", "/about/"].includes(href)).map(([href, label]) => {
+  const links = nav().filter(([href]) => !sidebarPaths.has(href)).map(([href, label]) => {
     const cur = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
-    if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${label}${icon("chevron")}</a>`;
-    return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${label}</a>`;
+    if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${navGlyph("Desk")}${label}${icon("chevron")}</a>`;
+    return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${navGlyph(navNames[href])}${label}</a>`;
   }).join("");
-  const deskMenu = OWNER_GATE ? `<div class="vh-drop" data-desk-menu hidden><div class="vh-drop-in"><div class="vh-menu" role="menu">${DESK_PAGES.map(([href, label]) => `<a href="${href}" role="menuitem">${label}</a>`).join("")}</div></div></div>` : "";
+  const deskMenu = OWNER_GATE ? `<div class="vh-drop" data-desk-menu hidden><div class="vh-drop-in"><div class="vh-menu" role="menu">${DESK_PAGES.map(([href, label]) => `<a href="${href}" role="menuitem">${navGlyph(label)}${label}</a>`).join("")}</div></div></div>` : "";
+  const rail = (keys) => nav().filter(([href]) => keys.includes(href)).map(([href,label]) => {
+    const current = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${navGlyph(navNames[href])}${esc(label)}</a>`;
+  }).join("");
+  const sections = L.code === "es" ? ["Aprender", "Recursos"] : ["Learn", "Resources"];
   const footLinks = nav().map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   const other = STR[OTHER[L.code]];
   let html = `<!doctype html>
@@ -111,13 +151,14 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 @@ALT@@
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" data-tc="light">
-<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" data-tc="dark">
+<meta name="theme-color" content="#f1f5f3" media="(prefers-color-scheme: light)" data-tc="light">
+<meta name="theme-color" content="#0d1114" media="(prefers-color-scheme: dark)" data-tc="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/vendara-header.css">
+${content.includes("data-lab=") ? '<link rel="stylesheet" href="/course-labs.css">' : ""}
 ${content.includes('class="viz ') ? '<link rel="stylesheet" href="/visuals.css">' : ""}
 ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/explainer.css">' : ''}
 <link rel="icon" href="/vendara-icon.png" type="image/png">
@@ -128,7 +169,7 @@ ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/ex
 <header class="vh">
   <div class="vh-in">
     <a class="vh-brand" href="/">${logo}<span>${esc(cfg.name)}</span></a>
-    <nav class="vh-nav" aria-label="Main">${links}</nav>
+    <nav class="vh-nav" aria-label="${L.code === 'es' ? 'Principal' : 'Main'}">${links}</nav>
     <div class="vh-tools">
       <a class="vh-lang" href="@@SWITCH@@" hreflang="${other.code}" lang="${other.code}" title="${esc(other.switchTitle)}" data-lang-switch>${L.switchLabel}</a>
       ${ACCOUNTS ? `<a class="account-btn" href="/account/" data-account-link${urlPath === "/account/" ? ' aria-current="page"' : ""}>${icon("user")}<span data-account-label>${L.signIn}</span></a>` : ""}
@@ -137,9 +178,17 @@ ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/ex
   </div>
   ${deskMenu}
 </header>
+<div class="vt-body">
+<aside class="vt-rail">
+  <nav aria-label="${L.code === 'es' ? 'Secciones' : 'Sections'}">
+    <small>${sections[0]}</small>${rail(sidebarGroups[0])}
+    <small>${sections[1]}</small>${rail(sidebarGroups[1])}
+  </nav>
+</aside>
 <main id="main" class="wrap${wide ? " wide" : ""}">
-${content}
+${section && urlPath !== "/" ? content.replace("<h1>", `<h1>${navGlyph(section)}`) : content}
 </main>
+</div>
 <footer class="site-footer">
   <div class="wrap wide">
     <div class="disclaimer">
@@ -158,6 +207,7 @@ ${content}
 <script type="module" src="/migrate-progress.js"></script>
 <script src="/site.js" defer></script>
 ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
+${content.includes("data-lab=") ? '<script type="module" src="/course-labs.js"></script>' : ""}
 ${content.includes("data-practice=") ? '<script type="module" src="/practice.js"></script>' : ""}
 ${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
@@ -168,7 +218,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|vendara-header|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|course-labs\.css|vendara-header|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -226,6 +276,10 @@ function buildSite(lang) {
   // Lessons: content/course/<module>--<NN>-<slug>.md (module also in frontmatter)
   const lessons = dirFiles("course").map(({ file: f, fallback }) => {
     const d = read(f);
+    if (!d.meta.kind && !d.body.includes("data-lab=")) {
+      d.body = addExperiment(d.body, slugOf(f), L.code);
+      d.html = marked.parse(d.body);
+    }
     const originalModule = d.meta.module || path.basename(f).split("--")[0];
     const module = d.meta.placement || originalModule;
     return { ...d, fallback, module, order: Number(d.meta.placement_order || d.meta.order || 99), slug: slugOf(f), url: `/course/${originalModule}/${slugOf(f)}/` };
@@ -601,9 +655,9 @@ ${progress(lessonCount(course.slug))}
   ${relatedThemes.length > 1 || (theme && relatedThemes.length) ? `<p class="needs"><strong>${L.relatedCourses}</strong> ${relatedThemes.map((course) => `<a href="${course.url}">${esc(course.title)}</a>`).join(" · ")}</p>` : ""}
   ${l.meta.video ? `<a class="steps-banner" href="${esc(l.meta.video)}" rel="noopener">${icon("arrow")}<span><strong>${L.watch}</strong></span>${icon("arrow", "icon sm")}</a>` : ""}
   ${walkFor(l) ? `<a class="steps-banner" href="${stepsUrl(l)}">${icon("list")}<span><strong>${L.guidedBanner}</strong><span>${L.guidedScreens(walkFor(l).parts.length, !!steps[l.slug])}</span></span>${icon("arrow", "icon sm")}</a>` : ""}
-  ${isCore(l) ? `<div class="completion-row"><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button><span class="completion-note" data-progress-where>${L.savedDevice}</span></div>` : ""}
-  ${ci >= 0 ? warmupFor(l, ci) : ""}
   ${body}
+  ${ci >= 0 ? warmupFor(l, ci) : ""}
+  ${isCore(l) ? `<div class="completion-row"><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button><span class="completion-note" data-progress-where>${L.savedDevice}</span></div>` : ""}
   <nav class="pager" data-course-context-pager>${next
       ? `<a class="pager-card" href="${next.url}"><span class="eyebrow">${L.nextLesson}</span><span class="pager-title">${esc(next.meta.title)}</span>${icon("arrow")}</a>`
       : (nf
@@ -907,6 +961,7 @@ if (OWNER_GATE) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrar · ${esc(cfg.name)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/vendara-header.css">
 <link rel="icon" href="/vendara-icon.png" type="image/png">
@@ -931,7 +986,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "course-suggestions.js", "practice.js", "practice-model.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["course-labs.css", "course-labs.js", "course-lab-model.js", "style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "course-suggestions.js", "practice.js", "practice-model.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 fs.cpSync(path.join(root, "src", "course-covers"), path.join(out, "course-covers"), { recursive: true });

@@ -7,7 +7,9 @@ date: 2026-11-22
 needs: volume-and-liquidity
 ---
 
-This is the first of four short case studies. Each takes a real event, sticks to what's documented, and asks what a beginner can learn. They look at the past; they predict nothing.
+Imagine you need cash by tomorrow. You own two things. One has buyers waiting. The other might take a month to sell. Which one would probably go first? Keep that question in mind as you read about March 2020.
+
+<div data-lab="cash"></div>
 
 ## What happened
 

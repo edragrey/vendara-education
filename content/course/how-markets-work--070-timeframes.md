@@ -15,6 +15,8 @@ Here's something that confuses almost every beginner: two people look at the sam
 
 Common ones: 1 minute, 5 minutes, 15 minutes, 1 hour, 4 hours, 1 day, 1 week.
 
+<div data-lab="time"></div>
+
 ## Same coin, three stories
 
 > **Hypothetical example.** One made-up coin, looked at three ways on the same afternoon.
@@ -153,7 +155,7 @@ A common habit is to **check one timeframe higher** than the one you trade on. I
 
 ## Timeframes and your stop
 
-This connects to the next module, Survive first. A stop placed using a 5-minute chart will usually be close to your entry (small wobbles). A stop placed using a daily chart will usually be further away (bigger swings). Neither is wrong, but your **position size must follow** the stop distance, as the position size lesson in Survive first will show.
+A stop placed using a 5-minute chart will usually be close to your entry (small wobbles). A stop placed using a daily chart will usually be further away (bigger swings). Neither is wrong, but your **position size must follow** the stop distance, as the position size lesson in Survive first will show.
 
 ## Common mistakes
 

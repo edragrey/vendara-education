@@ -7,7 +7,9 @@ date: 2026-11-27
 needs: crypto-stocks-and-commodities, going-long-and-short
 ---
 
-Hasta ahora has visto comprar la cosa real (al contado). Muchos mercados también negocian **derivados**: contratos cuyo valor viene del precio de otra cosa.
+Imagina que hoy te comprometes a comprar un barril de petróleo el mes que viene por 80 dólares. Ahora imagina pagar una pequeña cantidad para poder decidir si lo compras a ese precio. Si el petróleo baja a 70, la diferencia entre compromiso y elección importa.
+
+<div data-lab="contract"></div>
 
 ## Dos palabras primero
 
@@ -34,7 +36,7 @@ Una **opción** te da el **derecho, pero no la obligación**, de comprar o vende
 - Una **put** es el derecho a vender.
 - Pagas una cuota llamada **prima** para obtener ese derecho.
 
-> **Ejemplo hipotético.** Pagas 2 $ por una call que te da derecho a comprar una acción a 50 $ hasta el mes que viene. Si la acción sube a 60 $, tu derecho vale unos 10 $, una gran ganancia sobre 2 $. Si se queda en 50 $, tu derecho caduca sin valor y pierdes los 2 $. Lo máximo que puedes perder al **comprar** una opción es la prima.
+> **Ejemplo hipotético.** Una call cuesta 2 dólares por acción y permite comprar a 50. Al vencimiento, si la acción vale 60, ese derecho vale 10 dólares por acción. Descuenta la prima de 2 y quedan 8 de ganancia. Si vale 50 o menos, la opción vence sin valor y se pierden los 2 de prima. Dejamos fuera las comisiones.
 
 Vender opciones es otra historia: el vendedor cobra la prima pero puede enfrentarse a pérdidas muy grandes.
 

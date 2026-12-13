@@ -1,15 +1,17 @@
 ---
-title: What you own as a liquidity provider
+title: What if you supplied the tokens?
 module: defi-in-practice
 order: 30
-summary: Calculate the result of a liquidity position, compare it with holding, and see what happens outside a concentrated range.
+summary: Compare what you could withdraw from a pool with what you would own if you had kept both tokens.
 date: 2026-12-11
 needs: swap-pricing-and-execution
 ---
 
-## The pool changes your inventory
+In the last lesson you took tokens out of a pool. Now imagine you supplied some of them. That makes you a **liquidity provider** (LP). You can earn a share of the fees people pay to swap. But what will you get back?
 
-A liquidity provider, or LP, gives a pool inventory to trade against. When traders buy the rising asset from that pool, the pool's share of it falls. This means your deposit and your withdrawal can contain different quantities. Fees can compensate you for taking this inventory risk. Their total depends on activity, fee rules and your share of active liquidity.
+You put in 1 ETH (the main currency of Ethereum) worth $2,000 and 2,000 USD-A worth $1 each. As people buy ETH from the pool, your share contains less ETH and more USD-A. Compare that with keeping both amounts in your wallet. We use the same pool rule as before and leave fees out for now.
+
+<div data-lab="pool"></div>
 
 ## Compare with simply holding
 

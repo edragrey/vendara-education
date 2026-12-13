@@ -1,8 +1,8 @@
 ---
-title: Pon a prueba una decisión DeFi
+title: ¿Respeta alguna de las dos opciones tu límite de pérdida de 25 dólares?
 module: defi-in-practice
 order: 80
-summary: Compara un préstamo de stablecoins con un pool de liquidez y revisa tu decisión tras revelar una pérdida de paridad.
+summary: Toma una decisión, cambia el precio de una moneda estable y comprueba si se cumple tu regla.
 date: 2026-12-11
 needs: stablecoin-pegs-and-redemption, liquidity-pools-and-impermanent-loss, oracles-bridges-and-vaults
 ---
@@ -19,8 +19,10 @@ Todo el ejercicio es ficticio. USD-A y USD-B cotizan hoy a un dólar. Tienes 2.0
 
 Si ambas monedas mantienen su precio, el préstamo acaba cerca de **2.003,86 dólares** y el pool acaba en **2.002 dólares**, incluidos ingresos y costes. Anota qué podría hacer que incumplieras tu regla y qué dato sobre el canje necesitarías antes de decidir.
 
+<div data-lab="stress"></div>
+
 <details>
-<summary>Revelar el escenario de estrés a 30 días</summary>
+<summary>Revisa los supuestos del escenario a 30 días</summary>
 
 USD-B acaba en 0,90 dólares. En este escenario ficticio puedes retirar los fondos y vender a ese precio. Mantén los mismos intereses, comisiones y costes. El pool se ha reequilibrado al nuevo precio. Estima cuánto recuperarías en cada posición y si cumple la regla de 25 dólares.
 
@@ -29,7 +31,7 @@ USD-B acaba en 0,90 dólares. En este escenario ficticio puedes retirar los fond
 <details>
 <summary>Ver los cálculos</summary>
 
-El préstamo devuelve 2.009,86 USD-B, unos 1.808,87 dólares antes de costes y **1.802,87 dólares** después. La pérdida frente a quedarte con USD-A es de unos 197,13 dólares.
+El préstamo devuelve unos 2.009,863 USD-B, unos 1.808,88 dólares antes de costes y **1.802,88 dólares** después. La pérdida frente a quedarte con USD-A es de unos 197,12 dólares.
 
 El producto de las dos reservas del pool empieza en 1.000.000. Al nuevo precio, la reserva de USD-A es 0,90 veces la de USD-B. Eso equivale a unos 948,68 USD-A y 1.054,09 USD-B, o **1.897,37 dólares** antes de comisiones. Si sumas los 10 dólares cobrados y restas los 8 de costes, quedan **1.899,37 dólares**. La pérdida frente a quedarte con USD-A es de unos 100,63 dólares.
 
@@ -41,7 +43,7 @@ Conservar los dos activos originales del pool valdría 1.900 dólares. La mayor 
 
 Anota qué incluiste en el cálculo, cuánto depende cada resultado de la paridad y qué cambio te llevaría a repetir el análisis.
 
-## Comprueba lo aprendido
+## Compruébalo tú
 
 <details>
 <summary>¿Por qué comparar el pool con mantener USD-A y con mantener los dos activos originales?</summary>

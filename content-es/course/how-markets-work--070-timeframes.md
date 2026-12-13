@@ -15,6 +15,8 @@ Esto confunde a casi todos los principiantes: dos personas miran la misma moneda
 
 Los más habituales: 1 minuto, 5 minutos, 15 minutos, 1 hora, 4 horas, 1 día, 1 semana.
 
+<div data-lab="time"></div>
+
 ## La misma moneda, tres historias
 
 > **Ejemplo hipotético.** Una moneda inventada, vista de tres maneras la misma tarde.
@@ -153,7 +155,7 @@ Un hábito habitual es **mirar un marco temporal por encima** del que operas. Si
 
 ## Marcos temporales y tu stop
 
-Esto conecta con el siguiente módulo, Sobrevive primero. Un stop colocado con un gráfico de 5 minutos suele estar cerca de tu entrada (vaivenes pequeños). Un stop colocado con un gráfico diario suele estar más lejos (oscilaciones mayores). Ninguno es erróneo, pero tu **tamaño de posición debe seguir** a la distancia al stop, como mostrará la lección de tamaño de posición de Sobrevive primero.
+Un stop colocado con un gráfico de 5 minutos suele estar cerca de tu entrada (vaivenes pequeños). Un stop colocado con un gráfico diario suele estar más lejos (oscilaciones mayores). Ninguno es erróneo, pero tu **tamaño de posición debe seguir** a la distancia al stop, como mostrará la lección de tamaño de posición de Sobrevive primero.
 
 ## Errores comunes
 

@@ -9,7 +9,9 @@ date: 2026-11-21
 needs: what-a-market-is
 ---
 
-Sometimes everything moves together: stocks, crypto, bonds. Often the cause is not one company or coin, but the economy. Three ideas explain a lot.
+Last year a basket of groceries went from $100 to $110. This year you hear that inflation has slowed to 2%. Does the same basket now cost less? Assume its price rises at the reported rate.
+
+<div data-lab="inflation"></div>
 
 ## Inflation
 
