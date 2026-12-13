@@ -1,7 +1,7 @@
 /* Lesson visuals (lib/visuals.js). Calm: green = gains/accent, red = losses, blue = neutral information,
    ink/grey for everything else. No gold. Animations play once, only when JS arms them, never with reduced motion. */
 :root { --viz-blue: #2f6aa8; --viz-blue-soft: #e4edf7; --viz-step: 2.4s; }
-:root[data-theme="dark"] { --viz-blue: #84b4e6; --viz-blue-soft: #1a2633; }
+:root:is([data-theme="dark"],[data-theme="black"]) { --viz-blue: #84b4e6; --viz-blue-soft: #1a2633; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --viz-blue: #84b4e6; --viz-blue-soft: #1a2633; } }
 
 .viz { margin: 1.75rem 0; padding: 16px 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }

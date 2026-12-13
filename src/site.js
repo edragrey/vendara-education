@@ -302,6 +302,22 @@ if (courseContext && courseTopic) {
       url.searchParams.set("topic", courseTopic);
       return url.pathname + url.search + url.hash;
     };
+    const lessonRail = document.querySelector("[data-lesson-rail]");
+    if (lessonRail) {
+      const backLink = lessonRail.firstElementChild;
+      backLink.href = course.url;
+      backLink.querySelector("span").textContent = course.title;
+      lessonRail.replaceChildren(backLink, ...course.lessons.map((lesson, i) => {
+        const link = document.createElement("a");
+        link.href = withTopic(lesson.url);
+        if (i === index) link.setAttribute("aria-current", "page");
+        const number = document.createElement("span");
+        number.className = "vt-no";
+        number.textContent = String(i + 1).padStart(2, "0");
+        link.append(number, lesson.title);
+        return link;
+      }));
+    }
     const back = courseContext.querySelector("[data-course-context-back]");
     if (back) { back.href = course.url; back.textContent = course.title; }
     const switchLanguage = document.querySelector("[data-lang-switch]");
@@ -619,15 +635,102 @@ if (acctPage) {
 // Start last, once everything above is defined. The build adds "accounts-on" when accounts are switched on.
 if (accountsOn) loadAccount(); else if (acctPage) applyAccount({ enabled: false });
 
-// Header "Desk" item (owner only): click opens the list of Desk pages instead of leaving the page.
+// Build the outline from visible content, including sections loaded after the page.
 (() => {
-  const trigger = document.querySelector('.vh-nav [data-desk-menu]');
-  const panel = document.querySelector('.vh-drop[data-desk-menu]');
-  if (!trigger || !panel) return;
-  const set = (open) => { panel.hidden = !open; trigger.setAttribute("aria-expanded", String(open)); };
-  trigger.addEventListener("click", (e) => { e.preventDefault(); set(panel.hidden); });
-  document.addEventListener("click", (e) => { if (!e.target.closest("[data-desk-menu]")) set(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  const rail = document.querySelector(".vt-rail");
+  if (!rail) return;
+  const main = document.getElementById("main");
+  const nav = rail.querySelector("nav");
+  const toggle = rail.querySelector(".vt-disclosure");
+  const collapse = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true")));
+  rail.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      collapse();
+      toggle.focus();
+    }
+  });
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    collapse();
+    if (link.getAttribute("href").startsWith("#")) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.matches("details")) target.open = true;
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }
+  });
+  function highlight() {
+    for (const link of nav.querySelectorAll('a[href^="#"]')) {
+      if (location.hash === link.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("hashchange", highlight);
+  const updateLabel = () => {
+    const label = nav.querySelector("[data-lesson-rail] a:first-child")?.textContent ||
+      nav.querySelector("small, [aria-current]")?.textContent;
+    toggle.querySelector("span").textContent = label || t("On this page", "En esta página");
+    const current = nav.querySelector('[aria-current="page"]');
+    if (current && nav.scrollHeight > nav.clientHeight)
+      nav.scrollTop += current.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 2;
+  };
+  highlight();
+  if (nav.childElementCount) {
+    updateLabel();
+    if (nav.querySelector("[data-lesson-rail]")) new MutationObserver(updateLabel).observe(nav, { childList: true, subtree: true });
+    return;
+  }
+  const alphabet = main.querySelector(".az");
+  if (alphabet) {
+    const label = document.createElement("small");
+    label.textContent = alphabet.getAttribute("aria-label");
+    const grid = document.createElement("div");
+    grid.className = "az";
+    grid.append(...alphabet.childNodes);
+    alphabet.remove();
+    nav.append(label, grid);
+    rail.hidden = false;
+    updateLabel();
+    return;
+  }
+
+  function outline() {
+    const entries = [];
+    const reader = main.querySelector("[data-brief-reader]:not([hidden])");
+    const back = reader?.querySelector(".crumb a, .empty a");
+    if (back) entries.push(back.cloneNode(true));
+    for (const heading of main.querySelectorAll("h2, [data-outline]")) {
+      if (heading.closest("[hidden], [data-outline] h2, [data-learn-session], .explain-workspace h2")) continue;
+      const target = heading.closest("summary")?.parentElement || heading;
+      const text = heading.dataset.outline || heading.textContent.trim();
+      if (!text) continue;
+      if (!target.id) {
+        let index = entries.length + 1;
+        while (document.getElementById("section-" + index)) index++;
+        target.id = "section-" + index;
+      }
+      const a = document.createElement("a");
+      a.href = "#" + target.id;
+      a.textContent = text;
+      entries.push(a);
+    }
+    const label = document.createElement("small");
+    label.textContent = t("On this page", "En esta página");
+    nav.replaceChildren(label, ...entries);
+    rail.hidden = !entries.length;
+    highlight();
+    updateLabel();
+  }
+  outline();
+  const live = main.querySelector("[data-briefings], [data-learn], [data-account]");
+  if (live) {
+    const observer = new MutationObserver(outline);
+    observer.observe(live, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
+  }
 })();
 
 // Short, ungraded practice. An attempt never changes progress or leaves this page.

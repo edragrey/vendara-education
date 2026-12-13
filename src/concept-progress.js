@@ -35,7 +35,7 @@ if (root) {
     }
     root.querySelector('[data-concept-summary]').textContent = t.summary(understood, review, cards.length);
     root.querySelector('.g-none').hidden = shown > 0;
-    root.querySelectorAll('.az a').forEach(link => {
+    document.querySelectorAll('.az a').forEach(link => {
       const first = cards.find(card => !card.hidden && card.dataset.initial === link.textContent.trim());
       link.hidden = !first;
       if (first) link.href = `#concept-${first.dataset.conceptId}`;
