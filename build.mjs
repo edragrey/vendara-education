@@ -52,8 +52,6 @@ const mdFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) =>
 
 // Small line icons (24px grid, stroke = currentColor).
 const ICONS = {
-  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-  chat: '<path d="M4 4h16v12H10l-6 4zM8 8h8M8 12h5"/>',
   shield: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
   calc: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
   flow: '<path d="M4 8h12l-3-3M20 16H8l3 3"/>',
@@ -123,11 +121,7 @@ const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LE
 const resourcePaths = new Set(["/explain/", "/glossary/", "/about/"]);
 const railLink = (href, label, active = false, prefix = "") =>
   `<a href="${esc(href)}"${active ? ' aria-current="page"' : ""}>${prefix}<span>${esc(label)}</span></a>`;
-const courseIcons = {
-  foundations: "book", risk: "shield", leverage: "scale", analysis: "chart", macro: "globe",
-  plan: "list", psychology: "mind", cases: "search", memes: "chat", defi: "flow",
-};
-const lessonMark = slug => `<span class="lesson-mark" data-rail-lesson="${esc(slug)}" aria-hidden="true"></span>`;
+const numbered = (index) => `<span class="vt-no">${String(index + 1).padStart(2, "0")}</span>`;
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
@@ -318,12 +312,12 @@ function buildSite(lang) {
       if (current) {
         const group = themesBySlug.get(current.module) || modOf(current.module);
         return `${all}<div data-lesson-rail>${railLink(moduleUrl(current.module), group.title, false, icon("back", "vt-icon"))}
-          ${lessons.filter(l => l.module === current.module).map(l => railLink(l.url, l.meta.title, current === l, lessonMark(l.slug))).join("")}</div>`;
+          ${lessons.filter(l => l.module === current.module).map((l, i) => railLink(l.url, l.meta.title, current === l, numbered(i))).join("")}</div>`;
       }
       if (url === foundationsUrl) return `${all}<small>${L.allModules}</small>` +
-        mods.map(m => railLink("#" + m.slug, m.title, false, icon(modIcon(m.slug), "vt-icon"))).join("");
+        mods.map((m, i) => railLink("#" + m.slug, m.title, false, numbered(i))).join("");
       return `<small>${L.nav.course}</small>${all}` +
-        catalogue.map(c => railLink(c.url, c.title, url === c.url, icon(courseIcons[c.image], "vt-icon"))).join("") +
+        catalogue.map((c, i) => railLink(c.url, c.title, url === c.url, numbered(i))).join("") +
         `<small>${LEARN[L.code].nav}</small>${railLink("/learn/", L.dailyPractice, false, navGlyph("Today"))}`;
     }
     if (url.startsWith("/articles/")) return `<small>${L.nav.articles}</small>` +

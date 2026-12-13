@@ -859,19 +859,11 @@ h2 { margin-top:30px; font-size:1.35rem }
 .vt-disclosure { display:none }
 .vt-rail [data-lesson-rail] { display:grid; gap:2px }
 .vt-rail [data-lesson-rail] a:first-child { color:var(--vt-mint); margin-bottom:6px }
-.vt-rail a > span:last-child { min-width:0 }
-.vt-rail a > .vt-icon { align-self:flex-start; margin-top:1px }
-.lesson-mark {
-  display:grid; place-items:center; align-self:flex-start; flex:0 0 14px; height:14px;
-  margin:3px 1px 0; border-radius:50%; border:1.5px solid color-mix(in srgb, currentColor 64%, transparent);
+.vt-rail .vt-no {
+  flex:0 0 1.25rem; align-self:flex-start; white-space:nowrap; overflow-wrap:normal;
+  font:500 13px/1.5 var(--sans); font-variant-numeric:tabular-nums; color:var(--vt-muted);
 }
-[aria-current] .lesson-mark { border-color:var(--accent) }
-[aria-current] .lesson-mark::before { content:""; width:6px; height:6px; background:var(--accent); border-radius:50% }
-.lesson-mark.is-complete { background:var(--accent); border-color:var(--accent) }
-.lesson-mark.is-complete::before {
-  content:""; width:4px; height:7px; background:none; border:solid var(--accent-ink);
-  border-width:0 1.5px 1.5px 0; border-radius:0; transform:translateY(-1px) rotate(45deg);
-}
+.vt-rail [aria-current] .vt-no { color:inherit }
 .vt-rail a { padding:9px 10px; overflow-wrap:anywhere }
 .vt-rail .az { position:static; max-height:none; display:grid; grid-template-columns:repeat(4,1fr); padding:0 5px }
 .vt-rail .az a { padding:0; border-radius:6px; min-width:0 }
