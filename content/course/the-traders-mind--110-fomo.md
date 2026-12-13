@@ -8,7 +8,9 @@ needs: a-pre-trade-checklist
 section: Protect yourself
 ---
 
-Welcome to the next module. You've learned to protect your money, read a market and build a system. This module is about the part that decides whether you actually use any of it: **you**. We start with the most common feeling in trading.
+Your watchlist shows a 35% rise. You did not buy. You feel as if you have just lost money. Before you make a decision, check what actually changed in your account.
+
+<div data-lab="fomo"></div>
 
 ## One word first
 

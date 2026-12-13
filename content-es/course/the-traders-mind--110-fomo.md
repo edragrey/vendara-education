@@ -8,7 +8,9 @@ needs: a-pre-trade-checklist
 section: Protect yourself
 ---
 
-Te damos la bienvenida al siguiente módulo. Has aprendido a proteger tu dinero, leer un mercado y construir un sistema. Este módulo trata de la parte que decide si de verdad usas algo de eso: **tú**. Empezamos con la sensación más común en el trading.
+Un activo de tu lista sube un 35 %. No compraste. Sientes que acabas de perder dinero. Antes de tomar una decisión, comprueba qué ha cambiado en tu cuenta.
+
+<div data-lab="fomo"></div>
 
 ## Una palabra primero
 
@@ -20,7 +22,7 @@ Llevas un tiempo mirando una moneda. No compraste. Hoy sube un 20 %, luego un 35
 
 Esa sensación es normal. Casi todos los traders la conocen. El problema es a qué te empuja.
 
-## Qué hace hacer el FOMO a la gente
+## Cómo puede influir el FOMO en tus decisiones
 
 - **Comprar tras un gran movimiento**, a menudo cerca de un máximo a corto plazo, porque es cuando la sensación es más fuerte.
 - **Saltarse el plan.** Sin setup, sin stop claro, solo «entrar».

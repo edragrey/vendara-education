@@ -183,6 +183,31 @@ export function walletAfter(limit, swapped) {
 }
 // [prompt, correct option index, [choice, explanation], ...]. Explanations appear only after a choice.
 export const questions = {
+  time: [
+    "A token opened the day at $100. An hour ago it was $110. Now it is $105. Can the day be up while the last hour is down?|Un token abrió el día a 100 dólares. Hace una hora valía 110. Ahora vale 105. ¿Puede subir en el día y bajar en la última hora?",
+    0,
+    [
+      "Yes, each window starts at a different price|Sí, cada periodo empieza en un precio distinto",
+      "Since the open it gained $5. In the last hour it lost $5. Ask where the measurement starts before you compare two charts.|Desde la apertura ha subido 5 dólares. En la última hora ha bajado 5. Localiza el inicio de cada periodo antes de comparar dos gráficos.",
+    ],
+    [
+      "No, both end at $105|No, ambos terminan en 105",
+      "They end together but start at $100 and $110. The same final price can be above one and below the other.|Terminan a la vez, pero parten de 100 y 110. El último precio puede estar por encima de uno y por debajo del otro.",
+    ],
+  ],
+  fomo: [
+    "You kept $100 in cash. What is the change to your balance from this move alone?|Guardaste 100 dólares en efectivo. ¿Cómo afecta esa subida al saldo que tienes?",
+    1,
+    [
+      "−$35",
+      "That compares your cash with an imagined purchase. You still have the original $100. A missed gain can feel like a loss.|Estás comparando tu dinero con una compra imaginaria. Sigues teniendo 100 dólares. Una ganancia que se te escapa puede doler como una pérdida.",
+    ],
+    [
+      "$0",
+      "Your cash balance is unchanged. Write down one reason for entering now that you could check without looking at anyone else’s profits.|Tu saldo no ha cambiado. Escribe un motivo para entrar ahora que puedas comprobar sin mirar las ganancias de los demás.",
+    ],
+  ],
+
   wallet: [
     "The first request only sets a spending limit. If it succeeds, what changes immediately?|La primera solicitud solo fija un límite de gasto. Si se confirma, ¿qué cambia en ese momento?",
     1,
