@@ -1,5 +1,5 @@
 // Public briefings index, filters, and reader. The API is SELECT-only.
-import { briefingId, filterBriefings, sortBriefings, todayByScout, globalBrief, archiveByDesk } from "./briefing-model.js";
+import { briefingId, filterBriefings, sortBriefings, todayByScout, globalBrief, GLOBAL_AGENT, isEditionHeading, sameHeadline, archiveByDesk } from "./briefing-model.js";
 
 const PREFIX = document.documentElement.lang === "es" ? "/es" : "";
 const LOCALE = document.documentElement.lang === "es" ? "es-ES" : "en-GB";
@@ -90,6 +90,90 @@ function trustedHtml(html) {
   if (/<\s*(script|iframe|object|embed|img|svg|math|link|meta|style|form)\b/i.test(source)) return "";
   if (/href\s*=\s*["']?\s*javascript\s*:/i.test(source)) return "";
   return source;
+}
+
+// Global Briefs arrive as sanitised Markdown with an edition heading, a bold
+// headline and a numbered list. Leave other Markdown structures intact.
+function formatGlobal(body, item, lead = null) {
+  const first = () => body.firstElementChild;
+  if (first()?.matches("h2,h3") && isEditionHeading(first().textContent, item.briefDate)) first().remove();
+  if (first()?.matches("p,h2,h3") && !first().querySelector("a") && sameHeadline(first().textContent, item.title)) first().remove();
+  const intro = first();
+  if (lead && intro?.matches("p") && /^(covers? |coverage |abarca |cubre )/i.test(intro.textContent.trim())) {
+    lead.querySelector("[data-global-coverage]").replaceChildren(intro);
+  }
+  body.classList.add("global-stories");
+  let opened = false;
+  for (const list of body.querySelectorAll(":scope > ol")) {
+    const rows = [...list.children];
+    const titles = rows.map(row => row.querySelector(":scope > strong:first-child, :scope > p:first-child > strong:first-child"));
+    // Only convert story lists. Preserve procedural lists, links and ordinary prose.
+    if (!rows.length || !titles.every((title, i) => title && !title.querySelector("a") &&
+        title.textContent.trim() && rows[i].textContent.trimStart().startsWith(title.textContent))) continue;
+    const stories = rows.map((row, i) => {
+      const story = document.createElement("details");
+      story.className = "global-story";
+      story.open = !lead || !opened;
+      opened = true;
+      const summary = document.createElement("summary");
+      summary.textContent = titles[i].textContent.trim();
+      titles[i].remove();
+      const copy = document.createElement("div");
+      copy.className = "global-copy";
+      copy.append(...row.childNodes);
+      groupSources(copy);
+      formatParagraphs(copy);
+      story.append(summary, copy);
+      return story;
+    });
+    list.replaceWith(...stories);
+  }
+}
+
+// Separate the trailing attribution from the report without rebuilding any links.
+function groupSources(copy) {
+  const marker = [...copy.querySelectorAll("em,strong")].find(node =>
+    /^(scouts?|sources?|fuentes?|mesas?):/i.test(node.textContent.trim()));
+  if (!marker) return;
+  const range = document.createRange();
+  range.selectNodeContents(copy);
+  range.setStartBefore(marker);
+  const references = document.createElement("details");
+  references.className = "global-sources";
+  const label = document.createElement("summary");
+  label.textContent = PREFIX ? "Fuentes y notas" : "Sources & notes";
+  references.append(label, range.extractContents());
+  copy.append(references);
+}
+
+function formatParagraphs(copy) {
+  // Tight Markdown lists have inline content without a paragraph wrapper.
+  const paragraph = document.createElement("p");
+  while (copy.firstChild && !copy.firstChild.matches?.("p,ul,ol,blockquote,pre,div,details,h2,h3,h4,hr")) {
+    paragraph.append(copy.firstChild);
+  }
+  if (paragraph.textContent.trim()) copy.prepend(paragraph);
+  for (const p of copy.querySelectorAll(":scope > p")) {
+    if (!p.textContent.trim()) { p.remove(); continue; }
+    // Only split plain prose. Keep links, emphasis and explicit line breaks intact.
+    if (p.childElementCount || p.textContent.length < 380 || !Intl.Segmenter) continue;
+    const segments = new Intl.Segmenter("en", { granularity: "sentence" }).segment(p.textContent);
+    const chunks = [];
+    let current = "";
+    for (const { segment, index } of segments) {
+      if (current.length >= 210 && p.textContent.length - index >= 100) {
+        chunks.push(current);
+        current = "";
+      }
+      current += segment;
+    }
+    chunks.push(current);
+    p.replaceWith(...chunks.map(text => {
+      const part = document.createElement("p");
+      part.textContent = text;
+      return part;
+    }));
+  }
 }
 
 function route() {
@@ -279,16 +363,16 @@ function initPage(root) {
     if (!row) return;
     try {
       const data = await fetchJson(`/api/briefings?id=${encodeURIComponent(row.id)}`);
-      const html = data?.briefing?.html;
+      const html = trustedHtml(data?.briefing?.html);
       if (!html) return;
-      const heading = document.createElement("h3");
-      heading.textContent = row.title || row.agentName;
-      const body = document.createElement("div");
-      body.className = "prose brief-body";
-      body.innerHTML = html; // sanitised on the server (lib/briefings.js)
-      slot.append(heading, body);
-      const dateSlot = box.querySelector("[data-global-date]");
-      if (dateSlot) dateSlot.textContent = formatDate(row.briefDate);
+      const item = data.briefing;
+      box.querySelector("[data-global-headline]").textContent = item.title || row.title;
+      const date = box.querySelector("[data-global-date]");
+      date.dateTime = item.briefDate || row.briefDate;
+      date.textContent = formatDate(date.dateTime);
+      box.querySelector("[data-global-link]").href = `${PREFIX}/briefings/${row.id}/${location.search}`;
+      slot.innerHTML = html; // sanitised on the server (lib/briefings.js)
+      formatGlobal(slot, item, box);
       box.hidden = false;
     } catch {
       // The desk blocks below still show.
@@ -406,6 +490,7 @@ function initPage(root) {
     const html = trustedHtml(item.html);
     if (html) body.innerHTML = html;
     else body.textContent = item.excerpt || "";
+    if (html && item.agentName === GLOBAL_AGENT) formatGlobal(body, item);
     article.append(body);
     const pager = root.querySelector("template[data-pager]");
     if (pager) {

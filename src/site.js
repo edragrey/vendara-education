@@ -311,12 +311,16 @@ if (courseContext && courseTopic) {
         const link = document.createElement("a");
         link.href = withTopic(lesson.url);
         if (i === index) link.setAttribute("aria-current", "page");
-        const number = document.createElement("span");
-        number.className = "vt-no";
-        number.textContent = String(i + 1).padStart(2, "0");
-        link.append(number, lesson.title);
+        const mark = document.createElement("span");
+        mark.className = "lesson-mark";
+        mark.dataset.railLesson = lesson.slug;
+        mark.setAttribute("aria-hidden", "true");
+        const title = document.createElement("span");
+        title.textContent = lesson.title;
+        link.append(mark, title);
         return link;
       }));
+      updateLessonMarks(completedLessons());
     }
     const back = courseContext.querySelector("[data-course-context-back]");
     if (back) { back.href = course.url; back.textContent = course.title; }
@@ -439,8 +443,19 @@ function updateFoundationsAction(done) {
   for (const item of syllabusModules) item.open = item === activeModule;
 }
 
+function updateLessonMarks(done) {
+  document.querySelectorAll("[data-rail-lesson]").forEach(mark => {
+    const complete = done.has(mark.dataset.railLesson);
+    mark.classList.toggle("is-complete", complete);
+    const link = mark.closest("a");
+    if (complete) link.setAttribute("aria-label", link.textContent + t(" (completed)", " (completada)"));
+    else link.removeAttribute("aria-label");
+  });
+}
+
 const updateCompletionUi = () => {
   const done = completedLessons();
+  updateLessonMarks(done);
   document.querySelectorAll("[data-lesson-done]").forEach((button) => {
     const slug = button.dataset.lessonSlug;
     const complete = slug ? done.has(slug) : false;

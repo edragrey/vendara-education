@@ -220,3 +220,15 @@ test("archiveByDesk makes one block per desk: Global Brief first, daily before w
   assert.deepEqual(desks.map((d) => d.agent), ["Global Brief", "TA Desk", "Memecoin Report", "Solana Watch"]);
   assert.deepEqual(desks[1].items.map((i) => i.id), ["3", "2"]);
 });
+
+test("the Global Brief suppresses only the current edition label and repeated headline", async () => {
+  const { isEditionHeading, sameHeadline } = await import("../src/briefing-model.js");
+  const day = "2026-12-13";
+  assert.ok(isEditionHeading("Global Brief: Sunday 13 December 2026", day));
+  assert.ok(isEditionHeading("Global Brief — Sunday, December 13, 2026", day));
+  assert.ok(isEditionHeading("Resumen global: domingo, 13 de diciembre de 2026", day));
+  assert.ok(!isEditionHeading("Global Brief: Saturday 12 December 2026", day));
+  assert.ok(!isEditionHeading("Global Brief: rates and liquidity", day));
+  assert.ok(sameHeadline("Weekly  recap.\n", "Weekly recap"));
+  assert.ok(!sameHeadline("Weekly recap and outlook", "Weekly recap"));
+});
